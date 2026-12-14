@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SeferStudio</title>
+<meta name="claude:search" content="Landing page for SeferStudio, a desktop word processor made for writing and typesetting Hebrew seforim. The app runs on Windows. It shows a printed two-column sefer spread with footnotes, compares it with Word, lists features for writing, layout, front pages and printing, and ends with a download button. Deep green, mint and gold from the SeferStudio logo, with white pages.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="SeferStudio is a word processor made for Hebrew seforim: two columns, footnotes, מקורות, title pages, הסכמות, תוכן ענינים, indexes and a print-ready cover, set automatically.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=David+Libre:wght@400;500;700&family=Noto+Rashi+Hebrew:wght@400;600&family=Outfit:wght@500;600;700;800&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a product landing page for people who write seforim
+   IDEA the SeferStudio brand: deep green with mint and gold, around a printed sefer
+   PICTURE an open two-page spread, typeset the way SeferStudio prints it
+   COLOUR from the logo: deep green #0c4334, night green #04241a, mint #6cb7a6, gold #d3a253
+   TYPE Outfit (matches the wordmark) + Heebo text; sample pages in Vilna/Bisurot style, footnotes in Rashi script
+   LAYOUT laptop: title across the top of the burgundy band, spread full width beneath; phone: title, one page, button */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1612);--ink:light-dark(#0e1f19,#e8f1ed);--soft:light-dark(#52625c,#a9bab3);--rule:light-dark(#dde7e3,#23362f);--panel:light-dark(#f1f7f4,#11201b);--bind:#0c4334;--bind2:#04241a;--gold:#d3a253;--gold2:#e6bd72;--mint:#6cb7a6;--paper:#fffefb;--pink:light-dark(#0c6b52,#7fcbb9)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Heebo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:Outfit,Heebo,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+h2{font-size:clamp(30px,4vw,44px);font-weight:700}
+h3{font-size:21px;font-weight:700}
+p{margin:0}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:6px;font-weight:700;font-size:17px;text-decoration:none;white-space:nowrap;transition:transform .15s,background .15s}
+.btn.gold{background:var(--gold);color:#1f1606}
+.btn.gold:hover{background:var(--gold2)}
+.btn.ghost{border:1.5px solid rgba(255,255,255,.4);color:#fff}
+.btn.ghost:hover{border-color:#fff}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+
+/* header + hero */
+.hero{background:radial-gradient(110% 80% at 15% 0%,#14614c 0%,var(--bind) 40%,var(--bind2) 100%);color:#f2faf7;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 20px);padding-bottom:0}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Outfit,Heebo,sans-serif;font-size:25px;font-weight:600;letter-spacing:-.01em}
+.logo b{color:var(--gold);font-weight:600}
+.logo img{width:36px;height:36px;display:block}
+.links{display:flex;gap:26px;align-items:center;flex-wrap:wrap}
+.links a{text-decoration:none;opacity:.85;font-weight:500}
+.links a:hover{opacity:1}
+.links .btn{padding:9px 16px;font-size:15px}
+.herotext{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:end;margin-top:clamp(40px,6vw,76px)}
+.hero h1{font-size:clamp(40px,5.6vw,66px);font-weight:700}
+.hero h1 span{color:var(--gold2)}
+.lede{font-size:18px;line-height:1.6;color:#cfe6de;max-width:34em}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.note{font-size:14px;color:#a9cbbf;margin-top:12px}
+
+/* the spread */
+.stage{margin-top:clamp(40px,5vw,64px);position:relative}
+.book{direction:rtl;display:flex;max-width:1080px;margin:0 auto;filter:drop-shadow(0 -2px 0 rgba(0,0,0,.08));position:relative;z-index:1}
+.book::before{content:"";position:absolute;left:-14px;right:-14px;top:14px;bottom:0;background:var(--bind2);border-radius:10px 10px 0 0;z-index:-1;box-shadow:inset 0 0 0 2px #021a12,0 0 0 1px rgba(108,183,166,.25)}
+.page{flex:1 1 0;background:var(--paper);color:#14110e;direction:rtl;font-family:Vilna,"Vilna MF",Bisurot,"Bisurot MF","David Libre",serif;padding:30px 30px 26px;font-size:14.6px;line-height:1.55;position:relative}
+.page.r{padding-left:44px;border-radius:0 4px 0 0;background:linear-gradient(to left,var(--paper) 88%,#efe8dd)}
+.page.l{padding-right:44px;border-radius:4px 0 0 0;background:linear-gradient(to right,var(--paper) 88%,#efe8dd)}
+.rh{display:flex;justify-content:space-between;font-size:12px;color:#5b514a;border-bottom:.8px solid #1a1410;padding-bottom:4px;margin-bottom:14px}
+.siman{text-align:center;margin:2px 0 12px}
+.siman small{display:block;font-size:13px;color:#6b5f56;letter-spacing:.02em}
+.siman strong{display:block;font-size:24px;font-weight:700;line-height:1.2}
+.cols{column-count:2;column-gap:20px;column-rule:.6px solid #d7cfc4;text-align:justify;hyphens:none}
+.cols p{margin:0 0 6px}
+.big{font-size:2.2em;font-weight:700;line-height:.9;float:right;margin:3px 0 0 6px}
+.cols b{font-weight:700}
+sup{font-size:.68em;line-height:0;color:#0c6b52;font-family:Heebo,sans-serif;font-weight:700;padding:0 1px}
+.div{text-align:center;color:#b0802f;margin:6px 0;column-span:none}
+.fns{margin-top:12px;border-top:.6px solid #1a1410;padding-top:6px;font-family:"Noto Rashi Hebrew","David Libre",serif;font-size:11.5px;line-height:1.55;column-count:2;column-gap:20px;color:#2b231e}
+.fns p{margin:0 0 2px;break-inside:avoid}
+.fns .lab{font-family:Vilna,Bisurot,"David Libre",serif;font-weight:700;font-size:12px;color:#4d5c56;column-span:all;margin-bottom:2px}
+.mk{border-top:.6px dashed #9b8f84;margin-top:6px;padding-top:5px}
+.tag{position:absolute;font:500 12.5px/1.25 Heebo,sans-serif;direction:ltr;color:#f2faf7;background:#04241a;border:1px solid rgba(108,183,166,.4);padding:5px 9px;border-radius:4px;white-space:nowrap;box-shadow:0 2px 0 rgba(0,0,0,.15);z-index:2;pointer-events:none}
+.tag::after{content:"";position:absolute;width:8px;height:8px;background:inherit;transform:rotate(45deg)}
+.t1{top:62px;right:-8px;transform:translateX(100%)}
+.t1::after{left:-4px;top:9px}
+.t2{bottom:58px;right:-8px;transform:translateX(100%)}
+.t2::after{left:-4px;top:9px}
+.t3{top:64px;left:-8px;transform:translateX(-100%)}
+.t3::after{right:-4px;top:9px}
+.t4{bottom:24px;left:-8px;transform:translateX(-100%)}
+.t4::after{right:-4px;top:9px}
+@media(max-width:1660px){.tag{display:none}}
+
+/* compare */
+.compare{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(24px,5vw,72px);align-items:start}
+.compare .intro p{margin-top:16px;color:var(--soft);font-size:17px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th{text-align:left;font-weight:700;font-size:15px;padding:0 14px 12px;border-bottom:2px solid var(--ink)}
+th.us{color:var(--pink)}
+td{padding:14px;border-bottom:1px solid var(--rule);vertical-align:top}
+td:first-child{font-weight:700;white-space:nowrap;padding-left:0}
+th:first-child{padding-left:0}
+td.no{color:var(--soft)}
+td.yes{font-weight:500}
+td.yes::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--pink);margin-right:9px;vertical-align:1px}
+
+/* features */
+.feat{background:var(--panel)}
+.fhead{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,48px)}
+.fhead p{max-width:30em;color:var(--soft);font-size:17px}
+.groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.group{background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:20px;align-items:start}
+.group ul{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:9px}
+.group li{padding-left:18px;position:relative;font-size:15.5px;line-height:1.5}
+.group li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;background:var(--gold);transform:rotate(45deg)}
+.group svg{width:150px;height:auto;display:block}
+.he{font-family:"David Libre",serif;font-weight:700;font-size:1.06em}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:clamp(28px,4vw,48px);border-top:2px solid var(--ink)}
+.step{padding:22px 22px 0 0}
+.step .n{font-family:Outfit,sans-serif;font-size:46px;font-weight:700;color:var(--pink);line-height:1}
+.step h3{margin:10px 0 8px}
+.step p{color:var(--soft);font-size:15.5px}
+
+/* closing */
+.close{background:radial-gradient(90% 120% at 100% 0%,#14614c 0%,var(--bind) 45%,var(--bind2) 100%);color:#f2faf7;text-align:left}
+.closein{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.close h2{font-size:clamp(34px,4.6vw,54px);font-weight:700}
+.close h2 span{color:var(--gold2)}
+.close p{color:#cfe6de;font-size:18px;margin-top:16px;max-width:32em}
+.req{border:1px solid rgba(108,183,166,.35);background:rgba(2,26,18,.35);border-radius:8px;padding:22px 24px;font-size:15.5px}
+.req div{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+.req div:last-child{border:0}
+.req span{color:#a9cbbf}
+footer{border-top:1px solid var(--rule);font-size:14.5px;color:var(--soft)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer .logo{font-size:20px;color:var(--pink)}
+footer .logo img{width:28px;height:28px}
+footer .logo b{color:var(--gold)}
+
+@media(max-width:960px){.groups{grid-template-columns:minmax(0,1fr)}.compare{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:800px){
+.herotext,.closein{grid-template-columns:minmax(0,1fr)}
+.page.l{display:none}
+.page.r{border-radius:4px 4px 0 0;padding-left:30px;background:var(--paper)}
+.book{max-width:560px}
+.steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+.links a:not(.btn){display:none}
+}
+@media(max-width:600px){
+.page{padding:22px 18px 18px;font-size:12.6px}
+.page.r{padding-left:18px}
+.cols{column-gap:14px}
+.group{grid-template-columns:minmax(0,1fr)}
+.group svg{width:130px;grid-row:1}
+.steps{grid-template-columns:minmax(0,1fr)}
+.stack thead{display:none}
+.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--rule)}
+.stack td{border:0;padding:3px 0;white-space:normal}
+.stack td[data-l]::before{content:attr(data-l);display:block;font-size:13px;font-weight:700;color:var(--soft)}
+.stack td.yes::before{content:attr(data-l);display:block;width:auto;height:auto;background:none;border-radius:0;margin:0;color:var(--pink);font-size:13px;font-weight:700}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+<div class="wrap">
+<nav>
+<a class="logo" href="#top" aria-label="SeferStudio home"><img src="icon.png" alt=""><span>Sefer<b>Studio</b></span></a>
+<div class="links"><a href="#why">Why SeferStudio</a><a href="#features">Features</a><a href="#how">How it works</a><a class="btn gold" href="https://github.com/seferstudio/seferstudio/releases/latest">Download</a></div>
+</nav>
+
+<div class="herotext" id="top">
+<h1>Word wasn't made for seforim. <span>SeferStudio&nbsp;was.</span></h1>
+<div>
+<p class="lede">Write your sefer in Hebrew and SeferStudio sets it the way a sefer should look: two balanced columns, footnotes, a separate series of מקורות, title pages, הסכמות, a תוכן ענינים and indexes. When you're done, it gives you a PDF your printer can use.</p>
+<div class="cta"><a class="btn gold" href="https://github.com/seferstudio/seferstudio/releases/latest">Download for Windows</a><a class="btn ghost" href="#features">See what it does</a></div>
+</div>
+</div>
+
+<div class="stage" aria-label="A sample two-page spread typeset by SeferStudio">
+<div class="book">
+<div class="page r">
+<span class="tag t1">Running header and Hebrew page numbers</span>
+<span class="tag t2">Footnotes and מקורות, numbered for you</span>
+<div class="rh"><span>שערי עיון</span><span>סימן א</span><span>ז</span></div>
+<div class="siman"><small>סימן א</small><strong>בענין זמן קריאת שמע של ערבית</strong></div>
+<div class="cols">
+<p><span class="big">מאימתי</span> קורין את שמע בערבית, משעה שהכהנים נכנסים לאכול בתרומתן<sup>1</sup>. ויש לעיין אמאי לא נקט התנא בפשיטות משעת צאת הכוכבים, ונראה דבא ללמדנו עוד דין בהלכות תרומה<sup>2</sup>.</p>
+<p><b>א]</b> והנה בגמרא מבואר דתנא אקרא קאי, דכתיב בשכבך ובקומך<sup>3</sup>, ומשום הכי פתח בערבית תחילה. ויש לומר עוד דסמך על סדר בריאת העולם, דכתיב ויהי ערב ויהי בקר<sup>4</sup>.</p>
+<p><b>ב]</b> ולפי זה צריך ביאור מה טעם נקט בסיפא עד סוף האשמורה הראשונה, דהא שכיבה כל הלילה משמע. ונראה דחכמים עשו סייג כדי להרחיק את האדם מן העבירה, וכמו שמבואר בסוף המשנה.</p>
+<p><b>ג]</b> ומעתה יתבאר היטב מה שהקשו הראשונים בזה, דאין כאן סתירה כלל, דמעיקר הדין זמנה כל הלילה, ורק מדרבנן הקדימו.</p>
+</div>
+<div class="fns">
+<p>1. ברכות ב ע״א.</p>
+<p>2. עיין תוספות שם ד״ה מאימתי.</p>
+<p>3. דברים ו, ז.</p>
+<p>4. בראשית א, ה.</p>
+</div>
+</div>
+<div class="page l">
+<span class="tag t3">Columns balance where the siman ends</span>
+<span class="tag t4">Mirror margins for binding</span>
+<div class="rh"><span>ח</span><span>בענין זמן קריאת שמע של ערבית</span><span>שערי עיון</span></div>
+<div class="cols">
+<p><b>ד]</b> ובעיקר הדבר יש להעיר מדברי הגמרא להלן<sup>5</sup>, דמשמע שם דזמן תפלת ערבית וזמן קריאת שמע חד הוא, ואם כן קשה מאי שנא.</p>
+<p><b>ה]</b> והנראה בזה דשני ענינים הם, דקריאת שמע זמנה תלוי בשכיבה, ותפלה זמנה כנגד התמידים. ולכן אין ללמוד זה מזה, וכמו שכתבו האחרונים<sup>6</sup>.</p>
+<p class="div">❖</p>
+<p><b>ו]</b> העולה מכל זה, דזמן קריאת שמע של ערבית מתחיל משעת צאת הכוכבים, ומצוה לקרותה קודם חצות, ובדיעבד יוצא כל הלילה עד עלות השחר<sup>7</sup>.</p>
+<p><b>ז]</b> ועיין עוד בזה לקמן בסימן ג, שם נתבאר דין מי שהקדים לקרות מבעוד יום.</p>
+</div>
+<div class="fns">
+<p>5. ברכות כו ע״ב.</p>
+<p>6. עיין שאגת אריה סימן ד.</p>
+<p>7. שולחן ערוך אורח חיים סימן רלה.</p>
+<p class="mk lab">מקורות</p>
+<p>א. משנה ברכות א, א.</p>
+<p>ב. רמב״ם הלכות קריאת שמע א, ט.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</header>
+
+<section class="band" id="why">
+<div class="wrap compare">
+<div class="intro">
+<h2>Why fight a program that wasn't made for the task?</h2>
+<p>Word was built for English letters and office memos. Getting it to print a sefer means fighting Hebrew punctuation, renumbering footnotes by hand and redoing the תוכן ענינים every time a page moves.</p>
+<p>SeferStudio knows what a sefer is. You write, and it does the layout.</p>
+</div>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th></th><th>In Word</th><th class="us">In SeferStudio</th></tr></thead>
+<tbody>
+<tr><td>Hebrew text</td><td class="no" data-l="In Word">Punctuation jumps, the cursor goes the wrong way</td><td class="yes" data-l="In SeferStudio">Right to left from the start, with a Hebrew spell-check</td></tr>
+<tr><td>Two columns</td><td class="no" data-l="In Word">Uneven last page, column breaks by hand</td><td class="yes" data-l="In SeferStudio">Columns balance where each siman ends</td></tr>
+<tr><td>Footnotes</td><td class="no" data-l="In Word">One series, numbering breaks across sections</td><td class="yes" data-l="In SeferStudio">Footnotes plus a separate מקורות series</td></tr>
+<tr><td>תוכן ענינים</td><td class="no" data-l="In Word">Typed by hand, page numbers go stale</td><td class="yes" data-l="In SeferStudio">Built for you in אבג or 123, always current</td></tr>
+<tr><td>Indexes</td><td class="no" data-l="In Word">A week of work, or none at all</td><td class="yes" data-l="In SeferStudio">Sources and terms indexed with page numbers</td></tr>
+<tr><td>The printer</td><td class="no" data-l="In Word">Pay a typesetter to redo it</td><td class="yes" data-l="In SeferStudio">Print-shop PDF with bleed, crop marks and cover</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band feat" id="features">
+<div class="wrap">
+<div class="fhead">
+<h2>Everything a sefer needs, from the first word to the binding</h2>
+<p>Each of these is built in. There are no templates to set up and no styles to fix.</p>
+</div>
+<div class="groups">
+
+<article class="group">
+<div>
+<h3>Write the way you learn</h3>
+<ul>
+<li>Organize the sefer in simanim. Drag to reorder, and the letters, links and תוכן ענינים follow.</li>
+<li>Numbered paragraphs <span class="he">א] ב] ג]</span> and dividers ❖</li>
+<li>Insert a source from Sefaria by typing a reference in Hebrew or English</li>
+<li>Footnotes with one shortcut. Tag a note as <span class="he">מקור</span> and it moves to the sources series.</li>
+<li>Import an existing Word file to get started</li>
+</ul>
+</div>
+<svg viewBox="0 0 150 150" aria-hidden="true"><rect x="18" y="14" width="114" height="122" rx="3" fill="var(--paper)" stroke="var(--rule)"/><g fill="#5f5753" opacity=".55"><rect x="30" y="30" width="90" height="5" rx="2"/><rect x="42" y="42" width="78" height="5" rx="2"/><rect x="30" y="54" width="90" height="5" rx="2"/><rect x="54" y="66" width="66" height="5" rx="2"/></g><text x="122" y="35" font-family="David Libre" font-size="11" font-weight="700" fill="#0c6b52" text-anchor="end">א]</text><rect x="30" y="86" width="90" height="34" rx="4" fill="#0c4334"/><text x="75" y="102" font-family="Heebo" font-size="9" fill="#f2faf7" text-anchor="middle">Insert from Sefaria</text><text x="75" y="114" font-family="David Libre" font-size="10" fill="#e6bd72" text-anchor="middle">ברכות ב.</text></svg>
+</article>
+
+<article class="group">
+<div>
+<h3>Laid out like a real sefer</h3>
+<ul>
+<li>One or two columns for the whole sefer, or siman by siman</li>
+<li>A large first word to open each siman</li>
+<li>The sefer name and siman printed at the top of every page</li>
+<li>Page numbers in אבג, 123 or none</li>
+<li>Mirror margins, so the wide inner margin sits on the binding side</li>
+<li>Use any Hebrew font on your computer, or add a font file</li>
+</ul>
+</div>
+<svg viewBox="0 0 150 150" aria-hidden="true"><rect x="8" y="22" width="134" height="104" rx="3" fill="var(--paper)" stroke="var(--rule)"/><path d="M75 22v104" stroke="#c9bfb3"/><g fill="#5f5753" opacity=".5"><rect x="16" y="34" width="24" height="70" rx="1"/><rect x="44" y="34" width="22" height="70" rx="1"/><rect x="84" y="34" width="22" height="70" rx="1"/><rect x="110" y="34" width="24" height="70" rx="1"/></g><rect x="66" y="34" width="18" height="70" fill="#d3a253" opacity=".35"/><text x="75" y="118" font-family="Heebo" font-size="8.5" fill="#0c6b52" text-anchor="middle">gutter</text></svg>
+</article>
+
+<article class="group">
+<div>
+<h3>Front pages and indexes, done for you</h3>
+<ul>
+<li>Title pages, a copyright page, a dedication, <span class="he">הסכמות</span> and a <span class="he">הקדמה</span>, printed in the right order</li>
+<li>A <span class="he">תוכן ענינים</span> built from your simanim, grouped by mesachta if you like</li>
+<li>An index of every source you cited and every term you marked, with page numbers</li>
+</ul>
+</div>
+<svg viewBox="0 0 150 150" aria-hidden="true"><rect x="26" y="12" width="98" height="126" rx="3" fill="var(--paper)" stroke="var(--rule)"/><text x="75" y="34" font-family="David Libre" font-size="13" font-weight="900" fill="#16110f" text-anchor="middle">תוכן ענינים</text><g font-family="David Libre" font-size="9.5" fill="#2b231e"><text x="112" y="56" text-anchor="end">סימן א</text><text x="38" y="56">ז</text><text x="112" y="74" text-anchor="end">סימן ב</text><text x="38" y="74">יג</text><text x="112" y="92" text-anchor="end">סימן ג</text><text x="38" y="92">כא</text><text x="112" y="110" text-anchor="end">מפתחות</text><text x="38" y="110">קט</text></g><g stroke="#9b8f84" stroke-dasharray="1.5 2.5"><path d="M50 53h30M50 71h30M50 89h30M54 107h22"/></g></svg>
+</article>
+
+<article class="group">
+<div>
+<h3>Ready for the printer</h3>
+<ul>
+<li>A print-shop PDF with bleed and crop marks on every page</li>
+<li>A cover on one sheet, with the spine width worked out from the page count and paper</li>
+<li>A booklet layout to print on 11×17, fold and staple</li>
+<li>Save a .sefer file to back up your work or send it to someone, and restore an earlier version from History</li>
+</ul>
+</div>
+<svg viewBox="0 0 150 150" aria-hidden="true"><rect x="6" y="34" width="138" height="82" rx="2" fill="#0c4334"/><rect x="69" y="34" width="12" height="82" fill="#04241a"/><rect x="88" y="44" width="48" height="62" fill="none" stroke="#d3a253" stroke-width="1.4"/><text x="112" y="72" font-family="David Libre" font-size="10" font-weight="700" fill="#e6bd72" text-anchor="middle">שערי</text><text x="112" y="84" font-family="David Libre" font-size="10" font-weight="700" fill="#e6bd72" text-anchor="middle">עיון</text><text x="75" y="80" font-family="David Libre" font-size="7" fill="#e6bd72" text-anchor="middle" transform="rotate(90 75 76)">שערי עיון</text><g stroke="var(--soft)" stroke-width=".8"><path d="M69 26v6M81 26v6M69 29h12"/></g><text x="75" y="20" font-family="Heebo" font-size="8.5" fill="var(--soft)" text-anchor="middle">spine</text><text x="37" y="132" font-family="Heebo" font-size="8.5" fill="var(--soft)" text-anchor="middle">back</text><text x="112" y="132" font-family="Heebo" font-size="8.5" fill="var(--soft)" text-anchor="middle">front</text></svg>
+</article>
+
+</div>
+</div>
+</section>
+
+<section class="band" id="how">
+<div class="wrap">
+<h2>From your chiddushim to a printed sefer in four steps</h2>
+<div class="steps">
+<div class="step"><div class="n">1</div><h3>Start or import</h3><p>Start a new sefer, or bring in the Word file you already have.</p></div>
+<div class="step"><div class="n">2</div><h3>Write</h3><p>Add simanim, footnotes and sources. The layout updates as you type.</p></div>
+<div class="step"><div class="n">3</div><h3>Preview</h3><p>See the real printed pages side by side with your text, page by page.</p></div>
+<div class="step"><div class="n">4</div><h3>Print</h3><p>Export the print-shop PDF and the cover, and send them to the printer.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band close" id="download">
+<div class="wrap closein">
+<div>
+<h2>Your sefer deserves software made <span>for&nbsp;seforim.</span></h2>
+<p>Download SeferStudio for Windows and start writing. Your seforim are kept on your own computer.</p>
+<div class="cta"><a class="btn gold" href="https://github.com/seferstudio/seferstudio/releases/latest">Download for Windows</a></div>
+</div>
+<div class="req">
+<div><span>Runs on</span><b>Windows</b></div>
+<div><span>Works with</span><b>Hebrew and English</b></div>
+<div><span>Opens</span><b>.sefer and Word files</b></div>
+<div><span>Exports</span><b>PDF, print-shop PDF, cover</b></div>
+<div><span>Your files</span><b>Stay on your computer</b></div>
+</div>
+</div>
+</section>
+
+<footer class="band" style="padding-block:28px">
+<div class="wrap">
+<a class="logo" href="#top"><img src="icon.png" alt=""><span>Sefer<b>Studio</b></span></a>
+<span>Questions? <a href="mailto:seferstudiosoftware@gmail.com">seferstudiosoftware@gmail.com</a></span>
+<span>© 2026 SeferStudio</span>
+</div>
+</footer>
+
+</body>
+</html>
