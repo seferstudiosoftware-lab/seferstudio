@@ -7,6 +7,7 @@
 <meta name="claude:search" content="Landing page for SeferStudio, a desktop word processor made for writing and typesetting Hebrew seforim. The app runs on Windows. It shows a printed two-column sefer spread with footnotes, compares it with Word, lists features for writing, layout, front pages and printing, and ends with a download button. Deep green, mint and gold from the SeferStudio logo, with white pages.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="SeferStudio is a word processor made for Hebrew seforim: two columns, footnotes, מקורות, title pages, הסכמות, תוכן ענינים, indexes and a print-ready cover, set automatically.">
+<link rel="icon" type="image/png" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=David+Libre:wght@400;500;700&family=Noto+Rashi+Hebrew:wght@400;600&family=Outfit:wght@500;600;700;800&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
@@ -17,7 +18,7 @@
    COLOUR from the logo: deep green #0c4334, night green #04241a, mint #6cb7a6, gold #d3a253
    TYPE Outfit (matches the wordmark) + Heebo text; sample pages in Vilna/Bisurot style, footnotes in Rashi script
    LAYOUT laptop: title across the top of the burgundy band, spread full width beneath; phone: title, one page, button */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1612);--ink:light-dark(#0e1f19,#e8f1ed);--soft:light-dark(#52625c,#a9bab3);--rule:light-dark(#dde7e3,#23362f);--panel:light-dark(#f1f7f4,#11201b);--bind:#0c4334;--bind2:#04241a;--gold:#d3a253;--gold2:#e6bd72;--mint:#6cb7a6;--paper:#fffefb;--pink:light-dark(#0c6b52,#7fcbb9)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1612);--ink:light-dark(#0e1f19,#e8f1ed);--soft:light-dark(#52625c,#a9bab3);--rule:light-dark(#dde7e3,#23362f);--panel:light-dark(#f1f7f4,#11201b);--bind:#0c4334;--bind2:#04241a;--gold:#c8964a;--gold2:#dcae63;--mint:#6cb7a6;--paper:#fffefb;--pink:light-dark(#0c6b52,#7fcbb9)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -133,7 +134,7 @@ td.yes::before{content:"";display:inline-block;width:9px;height:9px;border-radiu
 .req span{color:#a9cbbf}
 footer{border-top:1px solid var(--rule);font-size:14.5px;color:var(--soft)}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
-footer .logo{font-size:20px;color:var(--pink)}
+footer .logo{font-size:20px;color:light-dark(#0a2a1f,#e8f1ed)}
 footer .logo img{width:28px;height:28px}
 footer .logo b{color:var(--gold)}
 
@@ -167,7 +168,7 @@ footer .logo b{color:var(--gold)}
 <header class="band hero">
 <div class="wrap">
 <nav>
-<a class="logo" href="#top" aria-label="SeferStudio home"><img src="icon.png" alt=""><span>Sefer<b>Studio</b></span></a>
+<a class="logo" href="#top" aria-label="SeferStudio home"><img src="icon-light.png" alt=""><span>Sefer<b>Studio</b></span></a>
 <div class="links"><a href="#why">Why SeferStudio</a><a href="#features">Features</a><a href="#how">How it works</a><a class="btn gold" href="https://github.com/seferstudiosoftware-lab/seferstudio/releases/latest">Download</a></div>
 </nav>
 
