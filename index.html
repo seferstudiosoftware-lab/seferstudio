@@ -19,7 +19,7 @@ a{color:inherit}
 img{display:block;max-width:100%;height:auto}
 h1,h2,h3{font-family:Outfit,Inter,sans-serif;font-weight:600;letter-spacing:-.025em;line-height:1.08;margin:0}
 p{margin:0}
-.he{font-family:"Frank Ruhl Libre",serif;font-weight:500;unicode-bidi:isolate}
+.he{font-family:"Frank Ruhl Libre",serif;font-weight:500;unicode-bidi:isolate;white-space:nowrap}
 .wrap{max-width:1200px;margin:0 auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
 
 /* buttons */
@@ -46,6 +46,9 @@ nav .wrap{display:flex;align-items:center;gap:28px;height:62px}
 /* hero */
 .hero{position:relative;padding-top:clamp(56px,9vw,112px);text-align:center}
 .hero::before{content:"";position:absolute;inset:-60px 0 auto;height:720px;background:radial-gradient(50% 60% at 50% 0%,rgba(102,201,168,.16),transparent 70%),radial-gradient(30% 40% at 75% 10%,rgba(227,181,102,.08),transparent 70%);pointer-events:none}
+.biglogo{position:relative;display:flex;width:max-content;max-width:100%;margin:0 auto 30px;align-items:center;gap:clamp(12px,2vw,22px);font:600 clamp(40px,6vw,68px)/1 Outfit,sans-serif;letter-spacing:-.035em;color:#f1f1f3}
+.biglogo svg{width:clamp(44px,6.2vw,72px);height:clamp(52px,7.3vw,84px);filter:drop-shadow(0 10px 30px rgba(102,201,168,.35))}
+.biglogo b{color:var(--gold);font-weight:600}
 .pill{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 12px;border-radius:99px;background:rgba(255,255,255,.05);box-shadow:0 0 0 1px var(--line2) inset;color:var(--soft);font-size:13px;font-weight:500}
 .pill i{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 10px var(--mint)}
 .hero h1{position:relative;font-size:clamp(40px,6.4vw,76px);max-width:15ch;margin:22px auto 0;background:linear-gradient(180deg,#fff 30%,#b9bbc2);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -141,11 +144,12 @@ footer .sp{margin-left:auto}
 
 <header class="hero" id="top">
 <div class="wrap">
+<div class="biglogo" role="img" aria-label="SeferStudio"><svg aria-hidden="true"><use href="#mark"/></svg><span>Sefer<b>Studio</b></span></div>
 <span class="pill"><i></i>New: version 1.5 for Windows</span>
 <h1>The ultimate all-in-one sefer creation software</h1>
 <p class="lede">A word processor made for Hebrew and Aramaic seforim. You write; SeferStudio sets it in two columns with footnotes, title pages, <bdi class="he">הסכמות</bdi>, a <bdi class="he">תוכן ענינים</bdi>, indexes and a cover, ready for the printer.</p>
 <div class="cta"><a class="btn gold" href="https://github.com/seferstudiosoftware-lab/seferstudio/releases/latest"><svg aria-hidden="true"><use href="#dl"/></svg>Download for Windows</a><a class="btn ghost" href="#writing">See how it works</a></div>
-<p class="small">Windows 10 and 11 · Your seforim stay on your own computer</p>
+<p class="small">For Windows 10 and 11</p>
 <figure class="herofig"><div class="shot"><img src="split.webp" width="2000" height="1250" alt="SeferStudio with the editor on the right and the typeset two-column page on the left"></div></figure>
 </div>
 </header>
@@ -276,7 +280,7 @@ footer .sp{margin-left:auto}
 <div class="wrap">
 <svg class="mark" aria-hidden="true"><use href="#mark"/></svg>
 <h2>Start your sefer today</h2>
-<p class="sub">Download SeferStudio for Windows. It installs in a few seconds, and your seforim stay on your own computer.</p>
+<p class="sub">Download SeferStudio for Windows. It installs in a few seconds.</p>
 <div class="cta"><a class="btn gold" href="https://github.com/seferstudiosoftware-lab/seferstudio/releases/latest"><svg aria-hidden="true"><use href="#dl"/></svg>Download for Windows</a></div>
 <div class="req"><span>Runs on <b>Windows 10 and 11</b></span><span>Opens <b>.sefer and Word files</b></span><span>Exports <b>PDF, print-shop PDF, booklet, cover, Word</b></span><span>Fonts <b>19 classic seforim typefaces included</b></span></div>
 </div>
