@@ -112,7 +112,7 @@ tbody tr{background:var(--card)}
 .ed{background:var(--card);border-radius:16px;padding:24px;box-shadow:0 0 0 1px var(--line) inset;display:flex;flex-direction:column;gap:10px}
 .ed.rec{box-shadow:0 0 0 1px rgba(102,201,168,.45) inset}
 .ed h3{margin:0;font-size:18px}.ed p{margin:0;color:var(--soft);font-size:15px;flex:1}
-.ed .btn{align-self:flex-start}.ed .sz{font-size:13px;color:var(--faint)}
+.ed .btn{align-self:flex-start}.ed .cred{font-size:12px;color:var(--faint)}.ed .sz{font-size:13px;color:var(--faint)}
 @media(max-width:720px){.eds{grid-template-columns:minmax(0,1fr)}.ed .btn{align-self:stretch;justify-content:center}}
 .dl{position:relative;text-align:center;overflow:hidden}
 .dl::before{content:"";position:absolute;inset:auto 0 -40% 0;height:120%;background:radial-gradient(45% 60% at 50% 100%,rgba(102,201,168,.18),transparent 70%);pointer-events:none}
@@ -287,10 +287,10 @@ footer .sp{margin-left:auto}
 <div class="wrap">
 <svg class="mark" aria-hidden="true"><use href="#mark"/></svg>
 <h2>Start your sefer today</h2>
-<p class="sub">Download SeferStudio for Windows. Both versions are the same program; the BEREL version adds a deeper proofreader.</p>
+<p class="sub">Download SeferStudio for Windows. Both are the same program; the Magiah version adds a proofreader that reads every sentence.</p>
 <div class="eds">
 <div class="ed"><h3>SeferStudio</h3><p>Everything: writing, layout, printing, the seforim spell-check, style checks and the word finder.</p><a class="btn ghost" data-ed="base" href="https://github.com/seferstudiosoftware-lab/seferstudio/releases/latest"><svg aria-hidden="true"><use href="#dl"/></svg>Download</a><span class="sz" data-sz="base"></span></div>
-<div class="ed rec"><h3>SeferStudio with BEREL</h3><p>Adds BEREL, Dicta's model of rabbinic Hebrew. It reads each sentence and catches words that don't fit, and suggests the word that fits best. Runs on your computer, no internet needed.</p><a class="btn gold" data-ed="berel" href="https://github.com/seferstudiosoftware-lab/seferstudio/releases/latest"><svg aria-hidden="true"><use href="#dl"/></svg>Download with BEREL</a><span class="sz" data-sz="berel"></span></div>
+<div class="ed rec"><h3>SeferStudio Magiah</h3><p>Adds the Magiah proofreader. It reads every sentence the way a <bdi class="he">מגיה</bdi> would, catches the word that doesn't belong, like <bdi class="he">היא</bdi> where it should say <bdi class="he">הוא</bdi>, and suggests the word that fits best. Runs on your computer, no internet needed.</p><a class="btn gold" data-ed="berel" href="https://github.com/seferstudiosoftware-lab/seferstudio/releases/latest"><svg aria-hidden="true"><use href="#dl"/></svg>Download Magiah</a><span class="sz" data-sz="berel"></span><span class="cred">Powered by BEREL from Dicta</span></div>
 </div>
 <div class="req"><span>Runs on <b>Windows 10 and 11</b></span><span>Opens <b>.sefer and Word files</b></span><span>Exports <b>PDF, print-shop PDF, booklet, cover, Word</b></span><span>Fonts <b>19 classic seforim typefaces included</b></span></div>
 </div>
@@ -307,7 +307,7 @@ footer .sp{margin-left:auto}
 <script>
 {
   // Point each download button straight at its .exe in the latest GitHub release:
-  // the BEREL installer has "BEREL" in its name, the other one doesn't.
+  // the Magiah installer has "BEREL" or "Magiah" in its name, the other one doesn't.
   // If GitHub can't be reached, the buttons keep linking to the releases page.
   const api = 'https://api.github.com/repos/seferstudiosoftware-lab/seferstudio/releases/latest';
   fetch(api, {headers: {Accept: 'application/vnd.github+json'}})
@@ -315,7 +315,7 @@ footer .sp{margin-left:auto}
     .then(rel => {
       if (!rel || !Array.isArray(rel.assets)) return;
       const exes = rel.assets.filter(a => /\.exe$/i.test(a.name));
-      const pick = { base: exes.find(a => !/berel/i.test(a.name)), berel: exes.find(a => /berel/i.test(a.name)) };
+      const pick = { base: exes.find(a => !/berel|magiah/i.test(a.name)), berel: exes.find(a => /berel|magiah/i.test(a.name)) };
       for (const ed of ['base', 'berel']) {
         const exe = pick[ed];
         const btn = document.querySelector('a[data-ed="' + ed + '"]');
