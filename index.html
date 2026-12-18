@@ -3,330 +3,633 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>SeferStudio — the all-in-one sefer creation software</title>
-<meta name="description" content="SeferStudio is a Windows word processor made for Hebrew and Aramaic seforim. You write; it typesets two columns, footnotes, title pages, הסכמות, a תוכן ענינים, indexes and a print-ready cover.">
-<meta name="theme-color" content="#111214">
-<link rel="icon" type="image/png" href="icon.png">
+<title>SeferStudio</title>
+<meta name="description" content="SeferStudio is a writing app made for seforim. You write; it typesets your sefer like Vilna, with Magiah, a spellchecker built for seforim Hebrew.">
+<meta property="og:title" content="SeferStudio">
+<meta property="og:image" content="https://seferstudio.pages.dev/shot-layout.webp">
+<meta property="og:description" content="Writes like Word. Prints like a sefer.">
+<link rel="icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&family=Frank+Ruhl+Libre:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700&family=Frank+Ruhl+Libre:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#111214;--bg2:#16171a;--card:#1b1c1f;--card2:#222327;--line:rgba(255,255,255,.07);--line2:rgba(255,255,255,.12);--ink:#f1f1f3;--soft:#a0a2a9;--faint:#6d6f76;--mint:#66c9a8;--mint2:#2f8a6c;--gold:#e3b566}
+:root{color-scheme:dark;--ink:#0b0b0d;--ink2:#141417;--line:rgba(255,255,255,.09);--fg:#f2efe8;--mute:#a19d94;--paper:#f6f1e6;--paper2:#ebe4d4;--pink:#1b1917;--pmute:#5e584d;--gold:#b6965a;--cy:#2ee6f0;--cy2:#19b8d6;--vi:#a78bfa;
+ --he:'Frank Ruhl Libre','David',serif;--disp:'Inter Tight','Inter',system-ui,sans-serif;--ui:'Inter',system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--fg);font:16.5px/1.6 var(--ui);overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}
-img{display:block;max-width:100%;height:auto}
-h1,h2,h3{font-family:Outfit,Inter,sans-serif;font-weight:600;letter-spacing:-.025em;line-height:1.08;margin:0}
+img{max-width:100%;display:block}
+.he{font-family:var(--he);direction:rtl;unicode-bidi:isolate}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(64px,9vw,140px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.paper{background:var(--paper);color:var(--pink)}
+.paper .mute{color:var(--pmute)}
+.mute{color:var(--mute)}
+h1,h2,h3{font-family:var(--disp);font-weight:700;letter-spacing:-.025em;margin:0}
+h1{font-size:clamp(42px,6.4vw,84px);line-height:1.02}
+h2{font-size:clamp(34px,4.6vw,60px);line-height:1.04}
+h3{font-size:clamp(21px,2vw,26px);line-height:1.2;letter-spacing:-.015em}
 p{margin:0}
-.he{font-family:"Frank Ruhl Libre",serif;font-weight:500;unicode-bidi:isolate;white-space:nowrap}
-.wrap{max-width:1200px;margin:0 auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
-
-/* buttons */
-.btn{display:inline-flex;align-items:center;gap:9px;height:44px;padding:0 20px;border-radius:10px;font:600 15px Inter,sans-serif;text-decoration:none;white-space:nowrap;transition:background .15s,transform .1s,box-shadow .15s}
-.btn svg{width:17px;height:17px;flex:none}
-.btn.gold{background:#f1f1f3;color:#111214;box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 8px 24px -8px rgba(255,255,255,.25)}
-.btn.gold:hover{background:#fff}
-.btn.ghost{background:rgba(255,255,255,.06);color:var(--ink);box-shadow:0 0 0 1px var(--line2) inset}
-.btn.ghost:hover{background:rgba(255,255,255,.1)}
-.btn:active{transform:translateY(1px)}
-.btn:focus-visible,a:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+.lead{font-size:clamp(18px,1.6vw,21px);line-height:1.55;max-width:34em}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font:600 16px var(--ui);text-decoration:none;cursor:pointer;border:0;transition:transform .2s ease-out,background .2s ease-out}
+.btn:hover{transform:translateY(-1px)}
+.btn.pri{background:var(--fg);color:var(--ink)}
+.paper .btn.pri{background:var(--ink);color:var(--fg)}
+.btn.ghost{color:inherit;padding:0 6px}
+.btn.ghost::after{content:'→';transition:transform .2s}
+.btn.ghost:hover::after{transform:translateX(4px)}
+.btn svg{width:18px;height:18px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.rule{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.6;border:0;margin:0}
 
 /* nav */
-nav{position:sticky;top:0;z-index:10;background:rgba(17,18,20,.72);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:28px;height:62px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 20px/1 Outfit,sans-serif;letter-spacing:-.02em}
-.logo svg{width:22px;height:26px}
-.logo b{color:var(--gold);font-weight:600}
-.links{display:flex;gap:24px;margin-left:auto;align-items:center}
-.links a:not(.btn){text-decoration:none;color:var(--soft);font-size:14.5px;font-weight:500}
-.links a:not(.btn):hover{color:var(--ink)}
-.links .btn{height:36px;padding:0 14px;font-size:14px;border-radius:8px}
+nav{position:fixed;inset:0 0 auto;z-index:20;padding-top:env(safe-area-inset-top,0px);background:rgba(11,11,13,.72);backdrop-filter:saturate(1.4) blur(18px);-webkit-backdrop-filter:saturate(1.4) blur(18px);border-bottom:1px solid var(--line)}
+nav .in{display:flex;align-items:center;gap:28px;height:60px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1340px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 18px var(--disp);letter-spacing:-.02em}
+.logo img{width:28px;height:28px;border-radius:7px}
+nav .links{display:flex;gap:26px;margin-left:auto}
+nav .links a{text-decoration:none;font-size:14.5px;color:var(--mute);transition:color .15s}
+nav .links a:hover,nav .links a[aria-current=page]{color:var(--fg)}
+nav .dl{min-height:36px;padding:0 16px;font-size:14px}
+.menu{display:none;margin-left:auto;background:none;border:0;color:var(--fg);width:44px;height:44px;font-size:22px;cursor:pointer}
+@media(max-width:820px){nav .links{display:none;position:absolute;top:calc(60px + env(safe-area-inset-top,0px));left:0;right:0;flex-direction:column;gap:0;background:rgba(11,11,13,.97);padding:8px max(5vw,16px) 18px;border-bottom:1px solid var(--line)}nav .links.open{display:flex}nav .links a{padding:13px 0;font-size:17px;border-bottom:1px solid var(--line)}.menu{display:block}nav .dl{display:none}}
+
+/* pages */
+main{padding-top:calc(60px + env(safe-area-inset-top,0px))}
+.page{display:none}
+.page.on{display:block;animation:pg .35s ease-out}
+@keyframes pg{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
 /* hero */
-.hero{position:relative;padding-top:clamp(56px,9vw,112px);text-align:center}
-.hero::before{content:"";position:absolute;inset:-60px 0 auto;height:720px;background:radial-gradient(50% 60% at 50% 0%,rgba(102,201,168,.16),transparent 70%),radial-gradient(30% 40% at 75% 10%,rgba(227,181,102,.08),transparent 70%);pointer-events:none}
-.biglogo{position:relative;display:flex;width:max-content;max-width:100%;margin:0 auto 30px;align-items:center;gap:clamp(12px,2vw,22px);font:600 clamp(40px,6vw,68px)/1 Outfit,sans-serif;letter-spacing:-.035em;color:#f1f1f3}
-.biglogo svg{width:clamp(44px,6.2vw,72px);height:clamp(52px,7.3vw,84px);filter:drop-shadow(0 10px 30px rgba(102,201,168,.35))}
-.biglogo b{color:var(--gold);font-weight:600}
-.pill{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 12px;border-radius:99px;background:rgba(255,255,255,.05);box-shadow:0 0 0 1px var(--line2) inset;color:var(--soft);font-size:13px;font-weight:500}
-.pill i{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 10px var(--mint)}
-.hero h1{position:relative;font-size:clamp(40px,6.4vw,76px);max-width:15ch;margin:22px auto 0;background:linear-gradient(180deg,#fff 30%,#b9bbc2);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero .lede{position:relative;font-size:clamp(17px,1.6vw,19px);color:var(--soft);max-width:36em;margin:22px auto 0}
-.cta{position:relative;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:32px}
-.small{font-size:13px;color:var(--faint);margin-top:14px;position:relative}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,5vw,80px);align-items:center;min-height:calc(100svh - 60px);padding-block:clamp(40px,6vw,80px)}
+.hero h1{font-size:clamp(40px,4.9vw,70px)}.hero h1 span{display:block;color:var(--mute)}
+.mg-band .pagehead .mglogo{margin-bottom:22px}
+.hero .lead{margin-top:26px;color:#d8d3c8}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:36px}
+.fine{margin-top:16px;font-size:13.5px;color:var(--mute)}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr);min-height:0}}
 
-/* app window frame */
-.shot{position:relative;border-radius:14px;overflow:hidden;background:#141517;box-shadow:0 0 0 1px rgba(255,255,255,.09),0 1px 0 rgba(255,255,255,.08) inset,0 40px 100px -30px rgba(0,0,0,.85)}
-.shot img{width:100%}
-.herofig{position:relative;margin:clamp(44px,6vw,72px) auto 0;max-width:1120px}
-.herofig::before{content:"";position:absolute;inset:8% 6% -4%;background:radial-gradient(closest-side,rgba(102,201,168,.22),transparent);filter:blur(40px);z-index:-1}
-.herofig .shot{mask-image:linear-gradient(180deg,#000 72%,transparent);-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent);border-radius:14px 14px 0 0}
+/* the sefer page */
+.sp{position:relative;aspect-ratio:8.5/11;background:var(--paper);color:#151311;border-radius:3px;box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 40px 70px -40px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.06);padding:7% 8% 6%;overflow:hidden;max-width:560px;justify-self:center;width:100%;font-family:var(--he);direction:rtl}
+.sp .hd{display:flex;justify-content:center;align-items:baseline;gap:.5em;font-weight:900;font-size:clamp(17px,2.2vw,27px)}
+.sp .hd small{font-size:.45em;font-weight:700}
+.sp .sm{text-align:center;margin-top:6%;font-weight:700;font-size:clamp(11px,1.15vw,14px)}
+.sp .tt{text-align:center;font-weight:500;font-size:clamp(15px,1.9vw,23px);margin:1% 0 5%}
+.sp .cols{column-count:2;column-gap:7%;font-size:clamp(8.6px,1.08vw,13.4px);line-height:1.6;text-align:justify;text-align-last:right}
+.sp .cols p{margin:0 0 .7em}
+.sp .cols b{font-weight:700}
+.sp sup{font-size:.6em;line-height:0}
+.sp .fn{position:absolute;bottom:6.5%;right:8%;left:8%;border-top:1px solid #999;width:30%;margin-right:auto;padding-top:1.5%}
+.sp .fns{position:absolute;bottom:5%;right:8%;left:8%;font-size:clamp(6.5px,.72vw,8.6px);line-height:1.6}
+.sp .pn{position:absolute;bottom:2.6%;left:0;right:0;text-align:center;font-size:clamp(8px,.9vw,11px);font-weight:700}
+.sp .raw{position:absolute;inset:7% 8%;font-size:clamp(8.6px,1.08vw,13.4px);line-height:1.9;color:#3a3630;transition:opacity .6s ease-out}
+.sp .raw p{margin:0 0 .9em}
+.sp .set{transition:opacity .7s ease-out .15s,transform .8s cubic-bezier(.2,.8,.2,1) .15s}
+.sp:not(.done) .set{opacity:0;transform:scale(.985)}
+.sp.done .raw{opacity:0}
+.sp .caret{display:inline-block;width:1px;height:1.1em;background:#151311;vertical-align:-.2em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.sp .tag{position:absolute;top:16px;left:16px;direction:ltr;font:600 11.5px var(--ui);color:#6b655a;background:rgba(0,0,0,.05);padding:4px 9px;border-radius:999px;transition:opacity .4s}
 
-/* facts */
-.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:8px}
-.fact{padding:26px 22px;border-left:1px solid var(--line)}
-.fact:first-child{border-left:0}
-.fact b{display:block;font:600 28px/1.1 Outfit,sans-serif;letter-spacing:-.02em}
-.fact span{display:block;color:var(--soft);font-size:14px;margin-top:6px;line-height:1.45}
+/* imagine */
+.imagine h2{max-width:14em}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(32px,5vw,80px);margin-top:clamp(40px,5vw,72px);border-top:1px solid #d6cdb8}
+.list div{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:4px 14px;padding:24px 0;border-bottom:1px solid #d6cdb8}
+.list i{font:900 22px/1.25 var(--he);font-style:normal;color:var(--gold);grid-row:span 2;text-align:center}
+.list b{font:600 17.5px/1.35 var(--ui);color:var(--pink)}
+.list span{color:var(--pmute);font-size:15.5px}
+@media(max-width:720px){.list{grid-template-columns:minmax(0,1fr)}}
+
+/* turn */
+.turn{text-align:center;padding-block:clamp(110px,16vw,220px);background:radial-gradient(60% 70% at 50% 100%,rgba(182,150,90,.18),transparent 70%),var(--ink)}
+.turn h2{font-size:clamp(40px,6.6vw,92px);max-width:12em;margin:0 auto;line-height:1.02}
+.turn h2 span{color:var(--mute);display:block}
+.turn .cta{justify-content:center}
 
 /* feature rows */
-section{padding-block:clamp(64px,9vw,120px)}
-.eyebrow{font-size:13px;font-weight:600;color:var(--mint);letter-spacing:.02em}
-h2{font-size:clamp(30px,4vw,46px);margin-top:12px}
-.sub{color:var(--soft);font-size:17px;margin-top:16px;max-width:34em}
-.row{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.35fr);gap:clamp(28px,5vw,72px);align-items:center}
-.row.flip{grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr)}
-.row.flip .txt{order:2}
-.list{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:14px}
-.list li{position:relative;padding-left:30px;color:#d6d7db;font-size:15.5px;line-height:1.5}
-.list li::before{content:"";position:absolute;left:0;top:2px;width:18px;height:18px;border-radius:50%;background:rgba(102,201,168,.13) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5.5 9.2l2.3 2.3 4.7-5' fill='none' stroke='%2366c9a8' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat}
-.list li b{color:var(--ink);font-weight:600}
-kbd{font:500 12px Inter,sans-serif;padding:1px 6px;border-radius:5px;background:rgba(255,255,255,.08);box-shadow:0 -1px 0 rgba(0,0,0,.4) inset;color:var(--ink)}
-.alt{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,5vw,80px);align-items:center}
+.row+.row{margin-top:clamp(80px,10vw,150px)}
+.row.flip{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
+.row.flip .tx{order:2}
+.row h2{font-size:clamp(30px,3.6vw,48px)}
+.row .lead{margin-top:18px}
+.row .btn.ghost{margin-top:20px;margin-left:-6px}
+.shot{border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 40px 90px -30px rgba(0,0,0,.9)}
+.paper .shot{box-shadow:0 0 0 1px rgba(0,0,0,.08),0 40px 80px -36px rgba(40,30,10,.45)}
+@media(max-width:900px){.row,.row.flip{grid-template-columns:minmax(0,1fr)}.row.flip .tx{order:0}}
 
-/* layout section: page + preview */
-.pair{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;margin-top:44px;align-items:end}
-.paper{border-radius:6px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 40px 80px -30px rgba(0,0,0,.9);background:#fff;max-width:440px;justify-self:center}
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:44px}
-.tile{background:var(--card);border-radius:14px;padding:22px;box-shadow:0 0 0 1px var(--line) inset}
-.tile h3{font-size:17px;letter-spacing:-.01em}
-.tile p{color:var(--soft);font-size:14.5px;margin-top:8px;line-height:1.55}
-.ic{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:rgba(255,255,255,.06);box-shadow:0 0 0 1px var(--line2) inset;margin-bottom:16px}
-.ic svg{width:18px;height:18px;stroke:var(--ink);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.kicker{font:600 14px var(--ui);color:var(--gold);margin-bottom:14px}
+.pagehead{padding-top:clamp(70px,9vw,130px);padding-bottom:clamp(40px,5vw,70px)}
+.pagehead .lead{margin-top:22px;color:#d8d3c8}
+.paper .lead{color:#3d382f}
+
+/* grid of facts */
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,3vw,48px) clamp(24px,3vw,48px);margin-top:clamp(40px,5vw,64px)}
+.facts h3{font-size:19px;margin-bottom:8px}
+.facts p{color:var(--mute);font-size:15.5px}
+.paper .facts p{color:var(--pmute)}
+.facts div{border-top:1px solid var(--line);padding-top:20px}
+.paper .facts div{border-color:#d6cdb8}
+@media(max-width:900px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.facts{grid-template-columns:minmax(0,1fr)}}
+
+/* demos */
+.demo{background:var(--paper);color:var(--pink);border-radius:16px;padding:clamp(22px,3vw,36px);box-shadow:0 40px 90px -36px rgba(0,0,0,.9)}
+.demo .he{font-size:clamp(18px,1.9vw,23px);line-height:1.9}
+.demo .ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;direction:ltr}
+.chip{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid #cfc5ae;background:transparent;color:var(--pink);font:500 14px var(--ui);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--pink);color:var(--paper);border-color:var(--pink)}
+.q{font-size:.86em;color:#3b352b;transition:all .5s ease-out}
+.fmt .q{display:block;margin:.6em 1.4em;padding:.4em 0;border-block:1px solid #b9ae95;font-size:.82em}
+.src{transition:all .4s ease-out}
+.fmt .src{font-size:.72em;color:#5e584d}
+.fmt .lw{font-weight:700}
+.tree{direction:rtl;font-family:var(--he);font-size:19px;line-height:1.5}
+.tree .g{margin-top:12px;font-weight:700}
+.tree .g small{font:500 12.5px var(--ui);color:var(--pmute);margin-right:8px}
+.tree .it{display:flex;gap:10px;padding:6px 12px;margin:4px 18px 0 0;background:rgba(0,0,0,.04);border-radius:8px;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .4s}
+.tree .it span{color:var(--pmute);font-size:15px;min-width:1.6em}
+
+/* magiah */
+.mg-band{background:radial-gradient(70% 60% at 85% 0%,rgba(46,230,240,.13),transparent 70%),radial-gradient(50% 60% at 0% 100%,rgba(40,90,200,.16),transparent 70%),#070c16}
+.mglogo{display:flex;align-items:center;gap:14px}.mglogo img{height:44px;width:auto;filter:drop-shadow(0 0 14px rgba(46,230,240,.45))}.mglogo span{font:600 26px var(--disp);letter-spacing:.16em;color:#fff}.mglogo.sm{margin:2px 0 14px;gap:10px}.mglogo.sm img{height:24px}.mglogo.sm span{font-size:16px}
+.mgnav{display:inline-flex;align-items:center;gap:7px}.mgnav img{height:13px;width:auto}
+.mgdemo{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:18px;align-items:start}
+@media(max-width:900px){.mgdemo{grid-template-columns:minmax(0,1fr)}}
+.mgtext{background:var(--paper);color:var(--pink);border-radius:16px;padding:clamp(22px,3vw,34px);font:clamp(19px,2vw,24px)/2 var(--he);direction:rtl}
+.mgtext p{margin:0 0 .8em}
+.mgtext u{text-decoration:underline wavy #d2493c;text-underline-offset:6px;text-decoration-thickness:1.5px;cursor:pointer;transition:background .2s}
+.mgtext u.p{text-decoration-color:#8b6cf6}
+.mgtext u.on{background:rgba(46,230,240,.25);border-radius:3px}
+.mgtext .fixed{background:rgba(46,230,240,.18);border-radius:3px;transition:background 1.2s ease-out}
+.mgside{background:linear-gradient(180deg,#0b1424,#080d18);border-radius:16px;padding:18px;box-shadow:0 0 0 1px rgba(120,220,255,.12),0 40px 80px -30px rgba(0,0,0,.9)}
+.mgsw{display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:12px;background:rgba(255,255,255,.05);position:relative}
+.mgsw b{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:9px;background:rgba(46,230,240,.2);box-shadow:0 0 0 1px rgba(46,230,240,.45) inset;transition:left .25s cubic-bezier(.2,.8,.2,1),background .25s}
+.mgside.pro .mgsw b{left:50%;background:rgba(167,139,250,.22);box-shadow:0 0 0 1px rgba(167,139,250,.5) inset}
+.mgsw button{position:relative;min-height:38px;border:0;background:none;color:#a7adba;font:600 14px var(--ui);cursor:pointer}
+.mgsw button[aria-pressed=true]{color:#fff}
+.beta{font-size:10px;letter-spacing:.05em;padding:2px 6px;border-radius:5px;background:rgba(167,139,250,.25);color:#ddd2ff;margin-left:4px}
+.card{margin-top:12px;padding:16px;border-radius:14px;background:rgba(255,255,255,.045);box-shadow:0 0 0 1px rgba(255,255,255,.07) inset;animation:cin .35s cubic-bezier(.2,.8,.2,1);cursor:pointer}
+.card.on{box-shadow:0 0 0 1px rgba(46,230,240,.45) inset,0 12px 30px -14px rgba(46,230,240,.5)}
+.mgside.pro .card.on{box-shadow:0 0 0 1px rgba(167,139,250,.5) inset,0 12px 30px -14px rgba(167,139,250,.5)}
+@keyframes cin{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+.card .fx{direction:rtl;display:flex;align-items:center;gap:10px;font:21px var(--he)}
+.card s{color:#8a919e;text-decoration-color:rgba(255,140,140,.8);text-decoration-thickness:2px}
+.card .to{background:linear-gradient(180deg,#6af3f8,#22c7dc);color:#04232a;font-weight:700;padding:0 10px 2px;border-radius:8px}
+.mgside.pro .card .to{background:linear-gradient(180deg,#d2c2ff,#9a7cf7);color:#160b33}
+.card .why{font-size:13px;color:#a7adba;margin-top:8px}
+.card .row2{display:flex;align-items:center;gap:8px;margin-top:12px}
+.card .tagc{font-size:11px;padding:2px 7px;border-radius:6px;background:rgba(255,255,255,.07);color:#c5cad4}
+.card .sp2{flex:1}
+.card button{min-height:32px;padding:0 12px;border:0;border-radius:8px;font:600 12.5px var(--ui);cursor:pointer;background:none;color:#8b93a3}
+.card button.acc{background:linear-gradient(180deg,#6af3f8,#22c7dc);color:#04232a}
+.mgside.pro .card button.acc{background:linear-gradient(180deg,#d2c2ff,#9a7cf7);color:#160b33}
+.clear{text-align:center;padding:34px 10px;color:#c9ced8}
+.clear b{display:block;font:600 21px var(--disp);color:#fff;margin:10px 0 4px}
+.note{font-size:12.5px;color:#8b93a3;margin-top:14px}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:clamp(40px,5vw,64px)}
+.big div{border-top:1px solid rgba(120,220,255,.18);padding-top:22px}
+.big b{display:block;font:700 clamp(44px,5.6vw,76px)/1 var(--disp);letter-spacing:-.03em;color:#fff}
+.big b em{font-style:normal;color:#5ff0f6}
+.big span{display:block;margin-top:12px;color:#a7adba;font-size:15px;max-width:22em}
+@media(max-width:760px){.big{grid-template-columns:minmax(0,1fr)}}
+.catch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:40px}
+.catch div{padding:22px;border-radius:14px;background:rgba(255,255,255,.035);box-shadow:0 0 0 1px rgba(255,255,255,.06) inset}
+.catch .ex{font:22px var(--he);direction:rtl;margin-bottom:10px}
+.catch .ex s{color:#8a919e;text-decoration-color:rgba(255,140,140,.8)}
+.catch .ex b{color:#5ff0f6;font-weight:500}
+.catch p{color:#a7adba;font-size:15px}
+.catch h3{font-size:17px;margin-bottom:6px}
+@media(max-width:700px){.catch{grid-template-columns:minmax(0,1fr)}}
 
 /* compare */
-.tbl{margin-top:40px;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px var(--line2)}
-table{border-collapse:collapse;width:100%;font-size:15px}
-th,td{padding:16px 20px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
-tr:last-child td{border-bottom:0}
-thead th{background:var(--card2);font-size:13px;font-weight:600;color:var(--soft)}
-thead th.us{color:var(--mint)}
-td:first-child{font-weight:600;white-space:nowrap}
-td.no{color:var(--faint)}
-td.yes{color:#e4e5e8}
-tbody tr{background:var(--card)}
+.cmp{width:100%;border-collapse:collapse;margin-top:40px;font-size:15.5px}
+.cmp th,.cmp td{text-align:left;padding:16px 14px;border-bottom:1px solid #d6cdb8;vertical-align:top}
+.cmp th{font:600 13.5px var(--ui);color:var(--pmute)}
+.cmp td:first-child{font-weight:600}
+.cmp td:nth-child(2){color:var(--pmute)}
+.scroll{overflow-x:auto}
+
+/* story */
+.story{max-width:720px;margin:0 auto}
+.story p{font-size:clamp(18px,1.55vw,20px);line-height:1.75;margin-top:1.2em;color:#d8d3c8}
+.story p:first-of-type{margin-top:28px}
+.story h3{margin-top:2.4em;color:var(--fg)}
+.story .pull{font:500 clamp(26px,3vw,36px)/1.3 var(--disp);letter-spacing:-.02em;color:var(--fg);margin:1.6em 0;padding-left:22px;border-left:2px solid var(--gold)}
 
 /* download */
-.eds{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:760px;margin:36px auto 0;text-align:left}
-.ed{background:var(--card);border-radius:16px;padding:24px;box-shadow:0 0 0 1px var(--line) inset;display:flex;flex-direction:column;gap:10px}
-.ed.rec{box-shadow:0 0 0 1px rgba(102,201,168,.45) inset}
-.ed h3{margin:0;font-size:18px}.ed p{margin:0;color:var(--soft);font-size:15px;flex:1}
-.ed .btn{align-self:flex-start}.ed .cred{font-size:12px;color:var(--faint)}.ed .sz{font-size:13px;color:var(--faint)}
-@media(max-width:720px){.eds{grid-template-columns:minmax(0,1fr)}.ed .btn{align-self:stretch;justify-content:center}}
-.dl{position:relative;text-align:center;overflow:hidden}
-.dl::before{content:"";position:absolute;inset:auto 0 -40% 0;height:120%;background:radial-gradient(45% 60% at 50% 100%,rgba(102,201,168,.18),transparent 70%);pointer-events:none}
-.dl .mark{width:64px;height:75px;margin:0 auto 26px;filter:drop-shadow(0 12px 30px rgba(102,201,168,.35))}
-.dl h2{max-width:16ch;margin:0 auto}
-.dl .sub{margin:16px auto 0}
-.req{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;margin-top:40px;color:var(--soft);font-size:14px}
-.req b{color:var(--ink);font-weight:500}
-footer{border-top:1px solid var(--line);padding-block:28px;font-size:14px;color:var(--soft)}
-footer .wrap{display:flex;gap:16px 28px;flex-wrap:wrap;align-items:center}
-footer .logo{font-size:17px;color:var(--ink)}
-footer .logo svg{width:18px;height:21px}
-footer .sp{margin-left:auto}
+.dlcard{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:center;padding:clamp(28px,4vw,48px);border-radius:22px;background:linear-gradient(180deg,#19181a,#111113);box-shadow:0 0 0 1px var(--line),0 40px 90px -40px rgba(0,0,0,.9)}
+.dlcard img{width:72px;height:72px;border-radius:16px}
+.dlcard .v{font-size:14px;color:var(--mute);margin-top:6px}
+@media(max-width:700px){.dlcard{grid-template-columns:minmax(0,1fr)}}
+.notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 48px;margin-top:28px}
+.notes b{display:block;margin-bottom:4px}
+.notes p{color:var(--mute);font-size:15.5px}
+@media(max-width:700px){.notes{grid-template-columns:minmax(0,1fr)}}
 
-@media(max-width:960px){.row,.row.flip{grid-template-columns:minmax(0,1fr)}.row.flip .txt{order:0}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.fact:nth-child(3){border-left:0}.fact:nth-child(n+3){border-top:1px solid var(--line)}.grid3{grid-template-columns:minmax(0,1fr)}.pair{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:720px){.links a:not(.btn){display:none}.tbl{box-shadow:none;border-radius:0}thead{display:none}tbody tr{display:grid;padding:14px 16px;margin-bottom:10px;border-radius:12px;box-shadow:0 0 0 1px var(--line) inset}td{border:0;padding:3px 0;white-space:normal!important}td[data-l]::before{content:attr(data-l);display:block;font-size:12px;font-weight:600;color:var(--faint)}td.yes[data-l]::before{color:var(--mint)}footer .sp{margin-left:0}}
-@media(max-width:480px){.fact{padding:20px 14px}.fact b{font-size:24px}.fact span{font-size:13px}.cta .btn{width:100%;justify-content:center}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+/* help */
+details{border-bottom:1px solid #d6cdb8;padding:20px 0}
+summary{cursor:pointer;font:600 18px var(--ui);list-style:none;display:flex;justify-content:space-between;gap:20px}
+summary::after{content:'+';font-weight:400;font-size:24px;line-height:1;color:var(--pmute);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin-top:10px;color:#3d382f;max-width:44em}
+.keys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin-top:24px}
+.keys div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #d6cdb8;font-size:15.5px}
+kbd{font:600 12.5px var(--ui);padding:3px 8px;border-radius:6px;background:#fff;box-shadow:0 1px 0 #cfc5ae,0 0 0 1px #ddd3bd;white-space:nowrap}
+@media(max-width:700px){.keys{grid-template-columns:minmax(0,1fr)}}
+
+footer{border-top:1px solid var(--line)}
+footer .in{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;font-size:14px;color:var(--mute)}
+footer .in a{text-decoration:none}
+footer .in a:hover{color:var(--fg)}
+footer .sp3{flex:1}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<linearGradient id="sg1" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#5fb394"/><stop offset="1" stop-color="#1f5a4b"/></linearGradient>
-<linearGradient id="sg2" x1="0" y1="0" x2="0.2" y2="1"><stop offset="0" stop-color="#83c9b5"/><stop offset="1" stop-color="#b3e3dc"/></linearGradient>
-<symbol id="mark" viewBox="0 0 310 362"><polygon points="230,9 195,20 60,93 14,127 10,277 17,287 34,286 155,221 153,206 92,175 89,149 105,131 221,68 232,51" fill="url(#sg1)" stroke="url(#sg1)" stroke-width="16" stroke-linejoin="round"/><polygon points="295,77 280,75 143,150 145,167 205,192 214,202 215,215 203,231 101,288 96,300 99,347 115,350 263,272 289,252 298,230" fill="url(#sg2)" stroke="url(#sg2)" stroke-width="16" stroke-linejoin="round"/></symbol>
-<symbol id="dl" viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-</defs></svg>
-
 <nav aria-label="Main">
-<div class="wrap">
-<a class="logo" href="#top" aria-label="SeferStudio home"><svg aria-hidden="true"><use href="#mark"/></svg><span>Sefer<b>Studio</b></span></a>
-<div class="links"><a href="#writing">Writing</a><a href="#proofreading">Proofreading</a><a href="#layout">Layout</a><a href="#printing">Printing</a><a class="btn gold" href="#download"><svg aria-hidden="true"><use href="#dl"/></svg>Download</a></div>
-</div>
+ <div class="in">
+  <a class="logo" href="#home"><img src="icon.png" alt="">SeferStudio</a>
+  <button class="menu" id="menu" aria-label="Menu" aria-expanded="false">☰</button>
+  <div class="links" id="links">
+   <a href="#seferstudio">SeferStudio</a>
+   <a href="#magiah" class="mgnav"><img src="magiah-mark-sm.png" alt="">Magiah</a>
+   <a href="#story">Our story</a>
+   <a href="#help">Help</a>
+  </div>
+  <a class="btn pri dl" href="#download">Download</a>
+ </div>
 </nav>
 
-<header class="hero" id="top">
-<div class="wrap">
-<div class="biglogo" role="img" aria-label="SeferStudio"><svg aria-hidden="true"><use href="#mark"/></svg><span>Sefer<b>Studio</b></span></div>
-<span class="pill"><i></i>New: version 1.5 for Windows</span>
-<h1>The ultimate all-in-one sefer creation software</h1>
-<p class="lede">A word processor made for Hebrew and Aramaic seforim. You write; SeferStudio sets it in two columns with footnotes, title pages, <bdi class="he">הסכמות</bdi>, a <bdi class="he">תוכן ענינים</bdi>, indexes and a cover, ready for the printer.</p>
-<div class="cta"><a class="btn gold" href="#download"><svg aria-hidden="true"><use href="#dl"/></svg>Download for Windows</a><a class="btn ghost" href="#writing">See how it works</a></div>
-<p class="small">For Windows 10 and 11</p>
-<figure class="herofig"><div class="shot"><img src="split.webp" width="2000" height="1250" alt="SeferStudio with the editor on the right and the typeset two-column page on the left"></div></figure>
-</div>
-</header>
+<main>
+<!-- ================= HOME ================= -->
+<section class="page" id="p-home">
+ <div class="band" style="padding-block:0">
+  <div class="wrap hero">
+   <div>
+    <h1>Writes like Word.<span>Prints like a sefer.</span></h1>
+    <p class="lead">SeferStudio is a writing app made for seforim. You write the words. It sets them in two columns, with footnotes, the bold first word and the page of a real sefer.</p>
+    <div class="cta"><a class="btn pri" href="#download">Download for Windows</a><a class="btn ghost" href="#seferstudio">See how it works</a></div>
+    <p class="fine">For Windows 10 and 11. Works without internet.</p>
+   </div>
+   <div class="sp" id="heroPage" aria-label="A sefer page set by SeferStudio">
+    <div class="raw" aria-hidden="true">
+     <p>בענין זמן קריאת שמע של ערבית</p>
+     <p>מאימתי קורין את שמע בערבית, משעה שהכהנים נכנסים לאכול בתרומתן. ויש לעיין אמאי לא נקט התנא בפשיטות משעת צאת הכוכבים, ונראה דבא ללמדנו עוד דין בהלכות תרומה</p>
+     <p>והנה בגמרא מבואר דתנא אקרא קאי, דכתיב בשכבך ובקומך, ומשום הכי פתח בערבית תחילה<span class="caret"></span></p>
+    </div>
+    <div class="set">
+     <div class="hd">שערי <small>ברכות</small> עיון</div>
+     <div class="sm">סימן א׳</div>
+     <div class="tt">בענין זמן קריאת שמע של ערבית</div>
+     <div class="cols">
+      <p><b>מאימתי</b> קורין את שמע בערבית, משעה שהכהנים נכנסים לאכול בתרומתן. ויש לעיין אמאי לא נקט התנא בפשיטות משעת צאת הכוכבים, ונראה דבא ללמדנו עוד דין בהלכות תרומה, דטמא שטבל אינו אוכל בתרומה עד שיעריב שמשו<sup>1</sup>.</p>
+      <p><b>והנה</b> בגמרא מבואר דתנא אקרא קאי, דכתיב בשכבך ובקומך<sup>2</sup>, ומשום הכי פתח בערבית תחילה. ויש לומר עוד דסמך על סדר בריאת העולם, דכתיב ויהי ערב ויהי בקר, ולכן הקדים דיני הלילה לדיני היום.</p>
+      <p><b>ולפי</b> זה צריך ביאור מה טעם נקט בסיפא עד סוף האשמורה הראשונה, דהא שכיבה כל הלילה משמע. ונראה דחכמים עשו סייג כדי להרחיק את האדם מן העבירה, וכמו שמבואר בסוף המשנה.</p>
+      <p><b>ובעיקר</b> הדבר יש להעיר מדברי הגמרא להלן<sup>3</sup>, דמשמע שם דזמן תפלת ערבית וזמן קריאת שמע חד הוא, ואם כן קשה מאי שנא דבתפלה אמרו רשות היא ובקריאת שמע חובה. והנראה בזה דשני ענינים הם.</p>
+      <p><b>והנה</b> יש לחקור בעיקר חיוב קריאת שמע של ערבית, האם הוא חיוב של זמן, דהיינו שהלילה הוא הזמן המחייב, או שהוא חיוב של מצב, דהיינו שזמן השכיבה הוא המחייב, ונפקא מינה למי שאינו שוכב כל הלילה.</p>
+      <p><b>ונראה</b> להוכיח מדברי הגמרא דשומרי פירות ועוסקים במלאכה חייבים בקריאת שמע אף שאינם שוכבים, ומשמע דהזמן הוא המחייב ולא השכיבה עצמה.</p>
+      <p><b>העולה</b> מכל זה, דזמן קריאת שמע של ערבית מתחיל משעת צאת הכוכבים, ומצוה לקרותה קודם חצות, ובדיעבד יוצא כל הלילה עד עלות השחר<sup>4</sup>.</p>
+     </div>
+     <div class="fn"></div>
+     <div class="fns">1 ברכות ב ע״א, ועיין רש״י שם. &nbsp;2 דברים ו, ז. &nbsp;3 ברכות כו ע״ב. &nbsp;4 שו״ע או״ח סי׳ רלה.</div>
+     <div class="pn">א</div>
+    </div>
+    <span class="tag" id="heroTag">You type</span>
+   </div>
+  </div>
+ </div>
 
-<div class="wrap">
-<div class="facts">
-<div class="fact"><b>19</b><span>classic seforim typefaces built in, including Vilna and Rashi script</span></div>
-<div class="fact"><b>110M</b><span>words of Torah texts behind the seforim spell-check</span></div>
-<div class="fact"><b>Live</b><span>two-column preview that updates as you type</span></div>
-<div class="fact"><b>5 ways</b><span>to print: PDF, print-shop PDF, booklet, cover and Word</span></div>
-</div>
-</div>
+ <div class="band paper imagine">
+  <div class="wrap">
+   <p class="kicker" style="color:#8a6d35">Imagine</p>
+   <h2>Imagine a word processor made for writing seforim.</h2>
+   <div class="list" id="imagineList"></div>
+  </div>
+ </div>
 
-<section id="writing">
-<div class="wrap row">
-<div class="txt">
-<div class="eyebrow">Writing</div>
-<h2>A better Word, made for seforim</h2>
-<p class="sub">The editor is built for Hebrew from the ground up, so the cursor, punctuation and undo behave the way you expect.</p>
-<ul class="list">
-<li><b>Hebrew marks typed for you.</b> <bdi class="he">״</bdi> and <bdi class="he">׳</bdi> go in the right place, and common abbreviations are fixed as you type.</li>
-<li><b>Finishes long words.</b> Start a long word and press <kbd>Tab</kbd> to complete it.</li>
-<li><b>Undo word by word,</b> and <kbd>Backspace</kbd> removes nikud one mark at a time.</li>
-<li><b>Clean paste</b> from Word, Sefaria or the web, with the spacing fixed.</li>
-<li><b>Footnotes with one shortcut</b> (<kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>F</kbd>), numbered for you.</li>
-<li><b>Find and replace that ignores nikud</b> and the difference between <bdi class="he">״</bdi> and <bdi class="he">"</bdi>.</li>
-<li><b>A warning flag</b> when your keyboard is still on English.</li>
-</ul>
-</div>
-<div class="shot"><img src="editor.webp" width="2000" height="1250" loading="lazy" alt="The SeferStudio editor: white page with Hebrew text inside the dark app window"></div>
-</div>
+ <div class="band turn">
+  <div class="wrap">
+   <h2>Good news.<span>We made it, and you can start using it today.</span></h2>
+   <div class="cta"><a class="btn pri" href="#download">Download for Windows</a><a class="btn ghost" href="#seferstudio">Take the tour</a></div>
+  </div>
+ </div>
+
+ <div class="band">
+  <div class="wrap">
+   <div class="row">
+    <div class="tx"><h2>Pages that look like a real sefer.</h2><p class="lead mute">Even word spacing, balanced columns, footnotes on the right page and the sefer's name on top. No styles to set up.</p><a class="btn ghost" href="#seferstudio">SeferStudio</a></div>
+    <div class="shot"><img src="shot-layout.webp" alt="SeferStudio showing a finished two-column sefer page" loading="lazy"></div>
+   </div>
+   <div class="row flip">
+    <div class="tx"><div class="mglogo" style="margin-bottom:18px"><img src="magiah-mark.png" alt=""><span>MAGIAH</span></div><h2>A spellchecker built for seforim Hebrew.</h2><p class="lead mute">Magiah learned from about 600 million words of frum seforim. It knows Aramaic, roshei teivos and forms, and it catches the right word in the wrong place.</p><a class="btn ghost" href="#magiah">Meet Magiah</a></div>
+    <div class="shot"><img src="shot-magiah.webp" alt="The Magiah sidebar suggesting a fix" loading="lazy"></div>
+   </div>
+  </div>
+ </div>
 </section>
 
-<section class="alt" id="proofreading">
-<div class="wrap row flip">
-<div class="txt">
-<div class="eyebrow">Proofreading</div>
-<h2>A proofreader that reads like a talmid chacham</h2>
-<p class="sub">SeferStudio learned its Hebrew from 290 million words of frum seforim: Shas and meforshim, Rishonim, Acharonim, halacha and teshuvos. It knows lashon hakodesh and Aramaic, and it knows how the seforim say things.</p>
-<ul class="list">
-<li><b>Right word, wrong place.</b> It catches real words that don't fit, like <bdi class="he">צריך עין</bdi> for <bdi class="he">צריך עיון</bdi>, and wrong forms like <bdi class="he">שתי דברים</bdi>.</li>
-<li><b>Seforim style.</b> It points out modern words and clunky phrasing (<bdi class="he">בכדי ש</bdi>, <bdi class="he">אני חושב ש</bdi>) and offers the way the seforim put it.</li>
-<li><b>Word finder.</b> Type an English word and get the seforim's Hebrew: “obvious” gives <bdi class="he">פשיטא</bdi>, “therefore” gives <bdi class="he">לפיכך</bdi>, each with a real example from a sefer.</li>
-<li><b>Understands prefixes</b> like <bdi class="he">ו ה ש ב כ ל מ</bdi>, catches final letters in the wrong place, missing <bdi class="he">״</bdi>, doubled words and wrong daf references.</li>
-<li><b>Fix with one click,</b> or add your own words to the dictionary.</li>
-</ul>
-</div>
-<div class="shot"><img src="words.webp" width="2000" height="1250" loading="lazy" alt="The word finder showing לפיכך, לכך and כן for the English word therefore, each with an example from a sefer"></div>
-</div>
+<!-- ================= SEFERSTUDIO ================= -->
+<section class="page" id="p-seferstudio">
+ <div class="band pagehead">
+  <div class="wrap">
+   <p class="kicker">SeferStudio</p>
+   <h1>You write.<br>It typesets.</h1>
+   <p class="lead">A writing app built for Hebrew and Aramaic from the ground up. Everything a sefer needs, from the first word to the print shop.</p>
+  </div>
+ </div>
+ <div class="band" style="padding-top:0">
+  <div class="wrap"><div class="shot"><img src="shot-editor.webp" alt="The SeferStudio editor with a siman open" loading="lazy"></div></div>
+ </div>
+
+ <div class="band paper">
+  <div class="wrap">
+   <div class="row">
+    <div class="tx"><h2>Seforim formatting, automatically.</h2><p class="lead">Write plain paragraphs. SeferStudio sets the opening words bold, balances the columns where each siman ends, numbers the footnotes and chooses line breaks across the whole paragraph, like professional typesetting.</p></div>
+    <div class="facts" style="margin-top:0;grid-template-columns:repeat(2,minmax(0,1fr))">
+     <div><h3>19 seforim typefaces</h3><p>Including Vilna and Rashi script.</p></div>
+     <div><h3>Any page size</h3><p>Letter, A4, 7×10 or 6×9, with mirror margins.</p></div>
+     <div><h3>Headers and numbers</h3><p>Sefer and mesachta on every page, in אבג or 123.</p></div>
+     <div><h3>Block quotes</h3><p>A long quote on its own paragraph, between fine rules.</p></div>
+    </div>
+   </div>
+  </div>
+ </div>
+
+ <div class="band">
+  <div class="wrap row flip">
+   <div class="tx"><h2>Mekoros and quotes, formatted for you.</h2><p class="lead mute">It spots <bdi>וז״ל … עכ״ל</bdi> and a reference like <bdi>(ברכות ב.)</bdi>, and formats them in one click. Every source you cite goes into the מפתח מקורות.</p></div>
+   <div class="demo" id="mekDemo">
+    <div class="he" id="mekText">ועיין בדברי הרמב״ם שכתב <span class="q">וז״ל כל המזיק ממון חבירו חייב לשלם נזק שלם עכ״ל</span>, והנה מבואר בגמרא <span class="src">(בבא קמא כו.)</span> דאדם מועד לעולם.</div>
+    <div class="ctl"><button class="chip" aria-pressed="false" id="mekBtn">Format</button></div>
+   </div>
+  </div>
+ </div>
+
+ <div class="band paper">
+  <div class="wrap row">
+   <div class="tx"><h2>Built the way a sefer is built.</h2><p class="lead">Simanim, osios and chalakim, grouped by mesechta and seder, or by parsha and chumash. The list slides out when you need it.</p></div>
+   <div class="demo" style="background:#fff">
+    <div class="tree" id="tree"></div>
+    <div class="ctl"><button class="chip" aria-pressed="false" id="treeBtn">Group by mesechta</button></div>
+   </div>
+  </div>
+ </div>
+
+ <div class="band">
+  <div class="wrap">
+   <h2>From the title page to the cover.</h2>
+   <p class="lead mute" style="margin-top:18px">Everything around the text is built for you and kept up to date as pages move.</p>
+   <div class="facts">
+    <div><h3>Front pages</h3><p>Title pages, הסכמות and a הקדמה, printed in the right order.</p></div>
+    <div><h3>תוכן ענינים</h3><p>Built from your simanim, always with the right page numbers.</p></div>
+    <div><h3>Indexes</h3><p>Every source you cited and every term you marked, with page numbers.</p></div>
+    <div><h3>Cover</h3><p>On one sheet, with the spine width worked out from the page count.</p></div>
+    <div><h3>Ready for the printer</h3><p>Print-shop PDF with bleed and crop marks, a booklet, or a Word file.</p></div>
+    <div><h3>Bring in your work</h3><p>Import from Word, and paste from Sefaria or the web with the spacing fixed.</p></div>
+    <div><h3>Hebrew done right</h3><p>Roshei teivos, Hebrew numbering and a cursor that behaves right to left.</p></div>
+    <div><h3>Just you and the page</h3><p>Full-screen writing with F11. The rest fades back.</p></div>
+    <div><h3>Word finder</h3><p>Type “therefore” and get לפיכך, with a real example from a sefer.</p></div>
+   </div>
+  </div>
+ </div>
+
+ <div class="band paper">
+  <div class="wrap">
+   <h2>Why fight a program that wasn't made for this?</h2>
+   <div class="scroll"><table class="cmp">
+    <thead><tr><th></th><th>In Word</th><th>In SeferStudio</th></tr></thead>
+    <tbody id="cmpBody"></tbody>
+   </table></div>
+   <div class="cta"><a class="btn pri" href="#download">Download for Windows</a></div>
+  </div>
+ </div>
 </section>
 
-<section id="layout">
-<div class="wrap">
-<div class="eyebrow">Layout</div>
-<h2>Laid out like a real sefer, automatically</h2>
-<p class="sub">There are no styles to set up. You write paragraphs; SeferStudio makes the pages.</p>
-<div class="pair">
-<div class="shot"><img src="preview.webp" width="2000" height="1250" loading="lazy" alt="The preview showing a printed two-column page"></div>
-<div class="paper"><img src="page.webp" width="1100" height="1424" loading="lazy" alt="A full printed page with header, siman title and two justified columns"></div>
-</div>
-<div class="grid3">
-<div class="tile"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 10h16M4 14h16M4 18h10"/></svg></div><h3>Even word spacing</h3><p>Line breaks are chosen across the whole paragraph, like professional typesetting, so there are no wide gaps between words.</p></div>
-<div class="tile"><div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="16" rx="1"/><rect x="13" y="4" width="7" height="16" rx="1"/></svg></div><h3>Balanced columns</h3><p>One or two columns for the sefer or for each siman, evened out where a siman ends.</p></div>
-<div class="tile"><div class="ic"><svg viewBox="0 0 24 24"><path d="M6 4h12M8 8h8M5 13h14M5 17h14"/></svg></div><h3>Headers and numbers</h3><p>Sefer name and mesachta on every page, page numbers in <bdi class="he">אבג</bdi> or 123, top or bottom, center or edge.</p></div>
-<div class="tile"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 7h6M5 12h14M5 17h14"/><path d="M15 4v6"/></svg></div><h3>The first words bold</h3><p>Each paragraph's opening words are set bold, and the first word of a siman can be large.</p></div>
-<div class="tile"><div class="ic"><svg viewBox="0 0 24 24"><path d="M8 5c-2 2-2 12 0 14M16 5c2 2 2 12 0 14"/></svg></div><h3>Sources in parentheses</h3><p>Source references are set smaller and put in parentheses for you, and listed in the <bdi class="he">מפתח מקורות</bdi>.</p></div>
-<div class="tile"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h7v14H4zM13 5h7v14h-7z"/></svg></div><h3>Any page size</h3><p>Letter, A4, 7×10 or 6×9, with mirror margins so the wide margin sits on the binding side.</p></div>
-</div>
-</div>
+<!-- ================= MAGIAH ================= -->
+<section class="page" id="p-magiah">
+ <div class="mg-band">
+  <div class="band pagehead">
+   <div class="wrap">
+    <div class="mglogo"><img src="magiah-mark.png" alt=""><span>MAGIAH</span></div>
+    <h1 style="margin-top:14px">A spellchecker built<br>for seforim Hebrew.</h1>
+    <p class="lead">Magiah reads every sentence the way a מגיה would. It knows lashon hakodesh, Aramaic and roshei teivos, and it catches the word that doesn't belong, even when it's spelled right.</p>
+   </div>
+  </div>
+  <div class="band" style="padding-top:0">
+   <div class="wrap mgdemo">
+    <div class="mgtext" id="mgText"></div>
+    <div class="mgside" id="mgSide">
+     <div class="mglogo sm"><img src="magiah-mark.png" alt=""><span>MAGIAH</span></div>
+     <div class="mgsw"><b></b><button id="mgReg" aria-pressed="true">Basic</button><button id="mgPro" aria-pressed="false">Pro<span class="beta">BETA</span></button></div>
+     <div id="mgCards"></div>
+     <p class="note">Try it: click a card or Accept. This demo shows the kinds of things Magiah catches.</p>
+    </div>
+   </div>
+  </div>
+  <div class="band" style="padding-top:0">
+   <div class="wrap">
+    <h2>Tested on seforim it had never seen.</h2>
+    <p class="lead" style="margin-top:18px;color:#c9ced8">We set aside seforim Magiah never learned from, planted real-world mistakes in them, and counted what it found.</p>
+    <div class="big">
+     <div><b>600<em>M</em></b><span>words of frum seforim it learned from: Shas and meforshim, Rishonim, Acharonim, halacha and teshuvos.</span></div>
+     <div><b>72<em>%</em></b><span>of the planted mistakes caught by Magiah Basic, which shows only what it's sure of.</span></div>
+     <div><b>96<em>%</em></b><span>caught by Magiah Pro, which flags even subtle syntax and word choice.</span></div>
+    </div>
+   </div>
+  </div>
+  <div class="band" style="padding-top:0">
+   <div class="wrap">
+    <h2>What it catches.</h2>
+    <div class="catch">
+     <div><div class="ex"><s>צריך עין</s> ← <b>צריך עיון</b></div><h3>The right word in the wrong place</h3><p>A real word that doesn't fit the sentence, which ordinary spellcheckers never see.</p></div>
+     <div><div class="ex"><s>שתי דברים</s> ← <b>שני דברים</b></div><h3>Wrong forms</h3><p>Gender, number and construct forms, read in context.</p></div>
+     <div><div class="ex"><s>בכדי ש</s> ← <b>כדי ש</b></div><h3>Seforim style</h3><p>Modern words and clunky phrasing, with the way the seforim say it.</p></div>
+     <div><div class="ex"><s>שמשנ</s> ← <b>שמשן</b></div><h3>The small things</h3><p>Final letters, missing marks in roshei teivos, doubled words and wrong daf references.</p></div>
+    </div>
+   </div>
+  </div>
+  <div class="band" style="padding-top:0">
+   <div class="wrap facts" style="margin-top:0">
+    <div><h3>On your computer</h3><p>Magiah runs entirely on your PC. Your chiddushim never leave it, and it works with no internet.</p></div>
+    <div><h3>It never rewrites you</h3><p>Every change is a suggestion on a card. Accept with Enter, skip with Delete.</p></div>
+    <div><h3>Ready for print</h3><p>When the siman is clean, Magiah tells you it's ready for print.</p></div>
+   </div>
+  </div>
+ </div>
 </section>
 
-<section class="alt" id="printing">
-<div class="wrap row">
-<div class="txt">
-<div class="eyebrow">Front pages, indexes and printing</div>
-<h2>From the title page to the cover</h2>
-<p class="sub">Everything around the text is built for you and kept up to date as pages move.</p>
-<ul class="list">
-<li><b>Title pages, <bdi class="he">הסכמות</bdi> and a <bdi class="he">הקדמה</bdi>,</b> printed in the right order.</li>
-<li><b>A <bdi class="he">תוכן ענינים</bdi></b> built from your simanim, always with the right page numbers.</li>
-<li><b>Indexes</b> of every source you cited and every term you marked.</li>
-<li><b>A cover on one sheet</b> with the spine width worked out from the page count.</li>
-<li><b>Print-shop PDF</b> with bleed and crop marks, a <b>booklet</b> to print on 11×17, and a <b>Word file</b> when someone asks for one.</li>
-</ul>
-</div>
-<div class="shot"><img src="print.webp" width="2000" height="1250" loading="lazy" alt="The Print and save menu with PDF, print-shop PDF, booklet, cover and Word options"></div>
-</div>
-<div class="wrap" style="margin-top:56px"><div class="shot"><img src="cover.webp" width="2000" height="1250" loading="lazy" alt="The cover preview with front, spine and back"></div></div>
+<!-- ================= STORY ================= -->
+<section class="page" id="p-story">
+ <div class="band pagehead">
+  <div class="story">
+   <p class="kicker">Our story</p>
+   <h1 style="font-size:clamp(40px,5.4vw,68px)">Why we built SeferStudio.</h1>
+   <p>Every talmid chacham who has written a sefer knows the moment. The chiddushim are ready, and then come months of fighting Word: punctuation that jumps to the wrong side, two columns that won't balance, footnotes that renumber themselves, and a spellchecker that underlines half of every line.</p>
+   <p>So the sefer goes to a typesetter, and every correction after that costs another round.</p>
+   <p class="pull">We wanted the opposite: write, and see a real sefer page appear.</p>
+   <p>SeferStudio started there. We built the editor for Hebrew and Aramaic first, then taught it to set pages the way the great printers did: justified columns with even spacing, the bold opening words, sources in their place.</p>
+   <h3>Teaching a computer to read like a מגיה</h3>
+   <p>Then we turned to proofreading. A modern Hebrew spellchecker is the wrong tool for a sefer, so we built our own. Magiah learned from about 600 million words of Torah: Shas and its meforshim, Rishonim, Acharonim, halacha and teshuvos. Only frum seforim went in.</p>
+   <p>To know whether it really works, we kept seforim aside that Magiah never saw, planted the kinds of mistakes real writers make, and measured what it found. Then we tuned it, and measured again. That's how we got to 96% with Magiah Pro.</p>
+   <p>For its deepest check, Magiah uses BEREL, a language model trained on rabbinic Hebrew by Dicta. It runs right on your computer, so your work never leaves your desk.</p>
+   <h3>What comes next</h3>
+   <p>We release updates often, built from what writers tell us. If something bothers you, or you wish SeferStudio did something it doesn't, write to us. We read every email.</p>
+   <div class="cta"><a class="btn pri" href="#download">Download for Windows</a></div>
+  </div>
+ </div>
 </section>
 
-<section id="focus">
-<div class="wrap row flip">
-<div class="txt">
-<div class="eyebrow">Full-screen writing</div>
-<h2>Just you and the page</h2>
-<p class="sub">Press <kbd>F11</kbd> and everything else disappears. The paragraph you're writing stays bright and the rest fades back, and the page scrolls to keep your line in the middle.</p>
-<ul class="list">
-<li><b>A smooth cursor</b> that glides as you type.</li>
-<li><b>Saves to your file</b> with <kbd>Ctrl</kbd> <kbd>S</kbd>, keeping a backup copy of the version before.</li>
-<li><b>History</b> to go back to an earlier version of the sefer.</li>
-</ul>
-</div>
-<div class="shot"><img src="focus.webp" width="2000" height="1250" loading="lazy" alt="Full-screen writing mode with only the page showing"></div>
-</div>
+<!-- ================= DOWNLOAD ================= -->
+<section class="page" id="p-download">
+ <div class="band pagehead">
+  <div class="wrap">
+   <h1>Download SeferStudio.</h1>
+   <p class="lead mute">One program, with Magiah built in.</p>
+   <div class="dlcard" style="margin-top:44px">
+    <div style="display:flex;gap:22px;align-items:center"><img src="icon.png" alt=""><div><h3>SeferStudio for Windows</h3><p class="v" id="dlVer">Latest version</p></div></div>
+    <a class="btn pri" id="dlBtn" href="https://github.com/seferstudiosoftware-lab/seferstudio/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12m0 0l-5-5m5 5l5-5M5 20h14"/></svg>Download</a>
+   </div>
+   <div class="facts">
+    <div><h3>Windows 10 and 11</h3><p>64-bit. The download is about 280 MB.</p></div>
+    <div><h3>Updates itself</h3><p>New versions install in a click.</p></div>
+    <div><h3>No internet needed</h3><p>Everything, Magiah included, runs on your computer.</p></div>
+   </div>
+  </div>
+ </div>
+ <div class="band" style="padding-top:0">
+  <div class="wrap">
+   <hr class="rule">
+   <h2 style="margin-top:56px;font-size:clamp(28px,3vw,40px)">What's new in 1.9</h2>
+   <div class="notes">
+    <div><b>Meet Magiah</b><p>A new proofreading sidebar. Every fix on its own card. When the siman is clean, it tells you it's ready for print.</p></div>
+    <div><b>Magiah Pro (beta)</b><p>Flags even subtle syntax and word choice, and spots names so you can add them to your dictionary.</p></div>
+    <div><b>Block quotes</b><p>Quotes can sit on their own paragraph, set in from both sides between fine rules.</p></div>
+    <div><b>Smoother writing</b><p>The bold first word no longer holds the cursor back, and the toolbar sits neatly above the page.</p></div>
+   </div>
+   <p style="margin-top:36px"><a class="btn ghost" href="https://github.com/seferstudiosoftware-lab/seferstudio/releases">All versions</a></p>
+  </div>
+ </div>
 </section>
 
-<section class="alt" id="why">
-<div class="wrap">
-<div class="eyebrow">Why SeferStudio</div>
-<h2>Why fight a program that wasn't made for the task?</h2>
-<div class="tbl">
-<table>
-<thead><tr><th></th><th>In Word</th><th class="us">In SeferStudio</th></tr></thead>
-<tbody>
-<tr><td>Hebrew text</td><td class="no" data-l="In Word">Punctuation jumps and the cursor goes the wrong way</td><td class="yes" data-l="In SeferStudio">Right to left from the start, with <bdi class="he">״</bdi> and <bdi class="he">׳</bdi> typed for you</td></tr>
-<tr><td>Spell-check</td><td class="no" data-l="In Word">Underlines half the words of a sefer</td><td class="yes" data-l="In SeferStudio">Knows seforim Hebrew and Aramaic, and catches the wrong word in the right spelling</td></tr>
-<tr><td>Two columns</td><td class="no" data-l="In Word">Uneven last page, column breaks by hand</td><td class="yes" data-l="In SeferStudio">Even spacing, columns balanced where each siman ends</td></tr>
-<tr><td>Footnotes</td><td class="no" data-l="In Word">Numbering breaks across sections</td><td class="yes" data-l="In SeferStudio">Numbered and placed for you on every page</td></tr>
-<tr><td><bdi class="he">תוכן ענינים</bdi></td><td class="no" data-l="In Word">Typed by hand, page numbers go stale</td><td class="yes" data-l="In SeferStudio">Built for you and always current</td></tr>
-<tr><td>Indexes</td><td class="no" data-l="In Word">A week of work, or none at all</td><td class="yes" data-l="In SeferStudio">Sources and terms indexed with page numbers</td></tr>
-<tr><td>The printer</td><td class="no" data-l="In Word">Pay a typesetter to redo it</td><td class="yes" data-l="In SeferStudio">Print-shop PDF with bleed, crop marks and a cover</td></tr>
-</tbody>
-</table>
-</div>
-</div>
+<!-- ================= HELP ================= -->
+<section class="page" id="p-help">
+ <div class="band paper pagehead" style="padding-bottom:clamp(64px,8vw,120px)">
+  <div class="wrap" style="max-width:880px">
+   <h1>Help</h1>
+   <div style="margin-top:36px" id="faq"></div>
+   <h2 style="margin-top:72px;font-size:clamp(26px,3vw,36px)">Keyboard shortcuts</h2>
+   <div class="keys" id="keys"></div>
+   <h2 style="margin-top:72px;font-size:clamp(26px,3vw,36px)">Write to us</h2>
+   <p class="lead" style="margin-top:14px">Found a bug, or wish SeferStudio did something it doesn't? Email <a href="mailto:seferstudiosoftware@gmail.com">seferstudiosoftware@gmail.com</a>. We read every email, and the good ideas go into the next update.</p>
+  </div>
+ </div>
 </section>
+</main>
 
-<section class="dl" id="download">
-<div class="wrap">
-<svg class="mark" aria-hidden="true"><use href="#mark"/></svg>
-<h2>Start your sefer today</h2>
-<p class="sub">Download SeferStudio for Windows. Both are the same program; the Magiah version adds a proofreader that reads every sentence.</p>
-<div class="eds">
-<div class="ed"><h3>SeferStudio</h3><p>Everything: writing, layout, printing, the seforim spell-check, style checks and the word finder.</p><a class="btn ghost" data-ed="base" href="https://github.com/seferstudiosoftware-lab/seferstudio/releases/latest"><svg aria-hidden="true"><use href="#dl"/></svg>Download</a><span class="sz" data-sz="base"></span></div>
-<div class="ed rec"><h3>SeferStudio Magiah</h3><p>Adds the Magiah proofreader. It reads every sentence the way a <bdi class="he">מגיה</bdi> would, catches the word that doesn't belong, like <bdi class="he">היא</bdi> where it should say <bdi class="he">הוא</bdi>, and suggests the word that fits best. Runs on your computer, no internet needed.</p><a class="btn gold" data-ed="berel" href="https://github.com/seferstudiosoftware-lab/seferstudio/releases/latest"><svg aria-hidden="true"><use href="#dl"/></svg>Download Magiah</a><span class="sz" data-sz="berel"></span><span class="cred">Powered by BEREL from Dicta</span></div>
-</div>
-<div class="req"><span>Runs on <b>Windows 10 and 11</b></span><span>Opens <b>.sefer and Word files</b></span><span>Exports <b>PDF, print-shop PDF, booklet, cover, Word</b></span><span>Fonts <b>19 classic seforim typefaces included</b></span></div>
-</div>
-</section>
-
-<footer>
-<div class="wrap">
-<a class="logo" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg><span>Sefer<b>Studio</b></span></a>
-<span>Questions? <a href="mailto:seferstudiosoftware@gmail.com">seferstudiosoftware@gmail.com</a></span>
-<span class="sp">© 2026 SeferStudio</span>
-</div>
+<footer class="band" style="padding-block:40px">
+ <div class="wrap in">
+  <a class="logo" href="#home"><img src="icon.png" alt="">SeferStudio</a>
+  <span class="sp3"></span>
+  <a href="#seferstudio">SeferStudio</a><a href="#magiah">Magiah</a><a href="#story">Our story</a><a href="#download">Download</a><a href="#help">Help</a>
+  <span>seferstudiosoftware@gmail.com</span>
+  <span>© 2026 SeferStudio</span>
+ </div>
 </footer>
 
 <script>
 {
-  // Point each download button straight at its .exe in the latest GitHub release:
-  // the Magiah installer has "BEREL" or "Magiah" in its name, the other one doesn't.
-  // If GitHub can't be reached, the buttons keep linking to the releases page.
-  const api = 'https://api.github.com/repos/seferstudiosoftware-lab/seferstudio/releases/latest';
-  fetch(api, {headers: {Accept: 'application/vnd.github+json'}})
-    .then(r => r.ok ? r.json() : null)
-    .then(rel => {
-      if (!rel || !Array.isArray(rel.assets)) return;
-      const exes = rel.assets.filter(a => /\.exe$/i.test(a.name));
-      const pick = { base: exes.find(a => !/berel|magiah/i.test(a.name)), berel: exes.find(a => /berel|magiah/i.test(a.name)) };
-      for (const ed of ['base', 'berel']) {
-        const exe = pick[ed];
-        const btn = document.querySelector('a[data-ed="' + ed + '"]');
-        if (!exe || !btn) continue;
-        btn.href = exe.browser_download_url;
-        btn.setAttribute('download', '');
-        const sz = document.querySelector('[data-sz="' + ed + '"]');
-        if (sz) sz.textContent = 'Version ' + String(rel.tag_name || '').replace(/^v/, '') + ' · ' + Math.round(exe.size / 1048576) + ' MB';
-      }
-    })
-    .catch(() => {});
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* --- routing --- */
+const PAGES=['home','seferstudio','magiah','story','download','help'];
+function route(){let h=location.hash.slice(1)||'home';if(!PAGES.includes(h))h='home';
+ document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+h));
+ document.querySelectorAll('nav .links a').forEach(a=>{if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ $('links').classList.remove('open');$('menu').setAttribute('aria-expanded','false');
+ window.scrollTo(0,0);if(h==='home')hero();if(h==='magiah')mgRender()}
+addEventListener('hashchange',route);
+$('menu').addEventListener('click',()=>{const o=$('links').classList.toggle('open');$('menu').setAttribute('aria-expanded',String(o))});
+
+/* --- hero: typed text becomes a sefer page --- */
+let heroT;function hero(){const p=$('heroPage'),t=$('heroTag');clearTimeout(heroT);
+ if(reduce){p.classList.add('done');t.style.opacity=0;return}
+ p.classList.remove('done');t.textContent='You type';t.style.opacity=1;
+ heroT=setTimeout(()=>{p.classList.add('done');t.textContent='SeferStudio sets the page';setTimeout(()=>t.style.opacity=0,2200)},1900)}
+
+/* --- imagine list --- */
+const IM=[['Pages that look like a real sefer','Vilna-style layout, two columns, footnotes that flow, Rashi script for mekoros, the bold first word, and Hebrew justified without gaps.'],
+['Seforim formatting, automatically','You write, and it comes out formatted like a sefer.'],
+['A spellchecker built for seforim Hebrew','It learned from Shas, Rishonim and Acharonim, and it knows Aramaic, roshei teivos and forms.'],
+['Mekoros and quotes formatted for you','It spots <bdi>וז״ל … עכ״ל</bdi> and <bdi>(ב״מ ב.)</bdi> and formats them in one click.'],
+['Built the way a sefer is built','Simanim, osios and chalakim, grouped by mesechta or parsha.'],
+['Hebrew done right','Roshei teivos, Hebrew numbering like <bdi>סימן יב</bdi> and <bdi>ס״ק ד</bdi>, and a cursor that behaves right to left.'],
+['Ready for the printer','A clean PDF the printer accepts as is.'],
+['Bring in what you already wrote','From Word or older files.'],
+['Private','Everything stays on your computer, with no internet needed.'],
+['Fast and beautiful','']];
+const HL='אבגדהוזחטי';
+$('imagineList').innerHTML=IM.map(([b,s],i)=>`<div><i>${HL[i]}</i><b>${b}</b><span>${s}</span></div>`).join('');
+
+/* --- compare table --- */
+const CMP=[['Hebrew text','Punctuation jumps and the cursor goes the wrong way','Right to left from the start'],['Spellcheck','Underlines half the words of a sefer','Knows seforim Hebrew and Aramaic'],['Two columns','Uneven last page, column breaks by hand','Even spacing, balanced where each siman ends'],['Footnotes','Numbering breaks across sections','Numbered and placed for you'],['תוכן ענינים','Typed by hand, page numbers go stale','Built for you and always current'],['The printer','Pay a typesetter to redo it','Print-shop PDF with bleed, crop marks and a cover']];
+$('cmpBody').innerHTML=CMP.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+
+/* --- mekoros demo --- */
+$('mekBtn').addEventListener('click',e=>{const on=$('mekText').classList.toggle('fmt');e.target.setAttribute('aria-pressed',String(on));e.target.textContent=on?'Undo':'Format'});
+
+/* --- tree demo --- */
+const ITEMS=[['א','בענין זמן קריאת שמע','ברכות','זרעים'],['ב','בדין מזיק ממון חבירו','בבא קמא','נזיקין'],['ג','בענין ברכת המזון','ברכות','זרעים'],['ד','בענין אדם מועד לעולם','בבא קמא','נזיקין'],['ה','בדין שנים אוחזין','בבא מציעא','נזיקין']];
+function tree(g){const el=$('tree');if(!g){el.innerHTML=ITEMS.map(([n,t])=>`<div class="it"><span>${n}</span>${t}</div>`).join('');return}
+ const S={};ITEMS.forEach(i=>{(S[i[3]]??={});(S[i[3]][i[2]]??=[]).push(i)});
+ el.innerHTML=Object.entries(S).map(([s,ms])=>`<div class="g">סדר ${s}</div>`+Object.entries(ms).map(([m,its])=>`<div class="g" style="margin-right:14px;font-weight:500">מסכת ${m}<small>${its.length}</small></div>`+its.map(([n,t])=>`<div class="it" style="margin-right:32px"><span>${n}</span>${t}</div>`).join('')).join('')).join('')}
+tree(false);
+$('treeBtn').addEventListener('click',e=>{const on=e.target.getAttribute('aria-pressed')!=='true';e.target.setAttribute('aria-pressed',String(on));e.target.textContent=on?'Show as a list':'Group by mesechta';tree(on)});
+
+/* --- Magiah demo --- */
+const MG=[{w:'עין',f:'עיון',why:'Right word, wrong place: <bdi>צריך עיון</bdi>.',k:'Spelling in context'},
+{w:'שתי',f:'שני',why:'<bdi>דברים</bdi> is masculine, so <bdi>שני דברים</bdi>.',k:'Form'},
+{w:'בכדי',f:'כדי',why:'Seforim write <bdi>כדי ש</bdi>; <bdi>בכדי</bdi> means “in vain”.',k:'Seforim style'},
+{w:'היא',f:'הוא',why:'Refers to <bdi>הדין</bdi>, which is masculine.',k:'Word in context',pro:1}];
+const BASE='<p>והנה {0} דברים נאמרו בזה, ולכאורה צריך {1} מה טעם החמירו בזה יותר משאר דינים.</p><p>ונראה דהדין {3} כן גם בשעת הדחק, {2} שלא יבוא לידי מכשול, וכמו שמבואר בדברי הראשונים.</p>';
+const ORDER=[1,0,2,3];let mgPro=false,mgDone=new Set(),mgAct=0;
+function mgList(){return MG.map((m,i)=>({...m,i})).filter(m=>!mgDone.has(m.i)&&(mgPro||!m.pro))}
+function mgRender(){const L=mgList();
+ $('mgText').innerHTML=BASE.replace(/\{(\d)\}/g,(_,n)=>{const i=ORDER[+n],m=MG[i];if(mgDone.has(i))return `<span class="fixed">${m.f}</span>`;if(m.pro&&!mgPro)return m.w;return `<u data-i="${i}" class="${m.pro?'p':''}">${m.w}</u>`});
+ $('mgSide').classList.toggle('pro',mgPro);$('mgReg').setAttribute('aria-pressed',String(!mgPro));$('mgPro').setAttribute('aria-pressed',String(mgPro));
+ const C=$('mgCards');
+ if(!L.length){C.innerHTML=`<div class="clear"><svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="${mgPro?'#c9b6ff':'#5ff0f6'}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" stroke-opacity=".35"/><path d="M7 12.5l3.2 3.2L17 9"/></svg><b>Ready for print</b>No mistakes left.<div style="margin-top:16px"><button class="chip" style="color:#fff;border-color:rgba(255,255,255,.25)" id="mgAgain">Start over</button></div></div>`;$('mgAgain').onclick=()=>{mgDone.clear();mgRender()};return}
+ mgAct=Math.min(mgAct,L.length-1);
+ C.innerHTML=L.map((m,k)=>`<div class="card${k===mgAct?' on':''}" data-i="${m.i}"><div class="fx"><s>${m.w}</s><span style="color:#8b93a3;font-size:15px">←</span><span class="to">${m.f}</span></div><div class="why">${m.why}</div><div class="row2"><span class="tagc">${m.k}${mgPro?' · '+(m.pro?'Likely':'Sure'):''}</span><span class="sp2"></span><button data-a="ig">Ignore</button><button class="acc" data-a="ok">Accept</button></div></div>`).join('');
+ glow()}
+function glow(){const L=mgList(),m=L[mgAct];document.querySelectorAll('#mgText u').forEach(u=>u.classList.toggle('on',m&&+u.dataset.i===m.i))}
+$('mgCards').addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return;const i=+c.dataset.i,a=e.target.dataset.a;
+ if(a){mgDone.add(i);if(a==='ig'){const m=MG[i];m.ig=1}mgRender();return}
+ mgAct=mgList().findIndex(m=>m.i===i);document.querySelectorAll('.card').forEach(x=>x.classList.toggle('on',x===c));glow()});
+$('mgText').addEventListener('click',e=>{const u=e.target.closest('u');if(!u)return;mgAct=mgList().findIndex(m=>m.i===+u.dataset.i);mgRender()});
+$('mgReg').onclick=()=>{mgPro=false;mgAct=0;mgRender()};$('mgPro').onclick=()=>{mgPro=true;mgAct=0;mgRender()};
+
+/* --- FAQ + keys --- */
+const FAQ=[['Does SeferStudio need the internet?','No. Writing, layout, printing and Magiah all run on your computer. It only goes online to check for updates.'],
+['What do I need to run it?','A Windows 10 or 11 computer, 64-bit.'],
+['Can I bring in a sefer I wrote in Word?','Yes. Choose Import from Word, and your text comes in ready to set.'],
+['How do I print?','Print & save gives you a PDF for your own printer, a print-shop PDF with bleed and crop marks, a booklet, a cover or a Word file.'],
+['What is the difference between Basic and Pro?','Magiah Basic shows the mistakes it is sure about. Magiah Pro, still in beta, flags even subtle syntax and word choice. It catches more, but can be oversensitive, so it is best for a final read before printing.'],
+['Does Magiah change my text by itself?','Never. Every suggestion is a card you accept or ignore.'],
+['Magiah flagged a name or a word I use. What do I do?','Click Add to dictionary, and it won\u2019t flag that word again.'],
+['How do updates work?','SeferStudio checks for a new version when it opens and installs it in a click. Updates come often, built from what writers tell us.']];
+$('faq').innerHTML=FAQ.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+const KEYS=[['Open Magiah','F7'],['Accept a fix','Enter'],['Ignore a fix','Delete'],['Footnote','Ctrl Shift F'],['Save','Ctrl S'],['Full-screen writing','F11'],['Search everything','Ctrl K'],['Show or hide simanim','Ctrl \\']];
+$('keys').innerHTML=KEYS.map(([a,k])=>`<div><span>${a}</span><span>${k.split(' ').map(x=>`<kbd>${x}</kbd>`).join(' ')}</span></div>`).join('');
+
+/* --- download: point at the real installer --- */
+fetch('https://api.github.com/repos/seferstudiosoftware-lab/seferstudio/releases/latest',{headers:{Accept:'application/vnd.github+json'}}).then(r=>r.ok?r.json():null).then(rel=>{
+ if(!rel||!Array.isArray(rel.assets))return;const ex=rel.assets.filter(a=>/\.exe$/i.test(a.name));const a=ex.find(x=>!/berel|magiah/i.test(x.name))||ex[0];if(!a)return;
+ $('dlBtn').href=a.browser_download_url;$('dlVer').textContent='Version '+String(rel.tag_name||'').replace(/^v/,'')+' · '+Math.round(a.size/1048576)+' MB'}).catch(()=>{});
+
+route();
 }
 </script>
 </body>
