@@ -41,6 +41,11 @@ p{margin:0}
 .btn.ghost:hover::after{transform:translateX(4px)}
 .btn svg{width:18px;height:18px}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.bpill{font:600 11px/1 var(--ui);letter-spacing:.02em;padding:4px 8px;border-radius:999px;color:#e9d9b4;background:rgba(182,150,90,.18);box-shadow:0 0 0 1px rgba(182,150,90,.35) inset;margin-left:2px}
+.betaline{display:inline-flex;align-items:center;gap:10px;margin-bottom:26px;padding:7px 14px 7px 8px;border-radius:999px;background:rgba(255,255,255,.05);box-shadow:0 0 0 1px var(--line) inset;font-size:13.5px;color:#d8d3c8;text-decoration:none}
+.betaline b{font:600 11px/1 var(--ui);padding:5px 8px;border-radius:999px;background:var(--gold);color:#1b1408}
+.endcta{text-align:center}.endcta h2{max-width:14em;margin:0 auto}.endcta .cta{justify-content:center}
+.betanote{margin-top:14px;font-size:13.5px;color:var(--mute)}
 .rule{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.6;border:0;margin:0}
 
 /* nav */
@@ -90,7 +95,7 @@ main{padding-top:calc(60px + env(safe-area-inset-top,0px))}
 .sp.done .raw{opacity:0}
 .sp .caret{display:inline-block;width:1px;height:1.1em;background:#151311;vertical-align:-.2em;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
-.sp .tag{position:absolute;top:16px;left:16px;direction:ltr;font:600 11.5px var(--ui);color:#6b655a;background:rgba(0,0,0,.05);padding:4px 9px;border-radius:999px;transition:opacity .4s}
+.sp .tag{position:absolute;bottom:12px;left:12px;direction:ltr;font:600 11.5px var(--ui);color:#6b655a;background:rgba(0,0,0,.05);padding:4px 9px;border-radius:999px;transition:opacity .4s}
 
 /* imagine */
 .imagine h2{max-width:14em}
@@ -250,7 +255,7 @@ footer .sp3{flex:1}
 <body>
 <nav aria-label="Main">
  <div class="in">
-  <a class="logo" href="#home"><img src="icon.png" alt="">SeferStudio</a>
+  <a class="logo" href="#home"><img src="icon.png" alt="">SeferStudio<span class="bpill">Beta</span></a>
   <button class="menu" id="menu" aria-label="Menu" aria-expanded="false">☰</button>
   <div class="links" id="links">
    <a href="#seferstudio">SeferStudio</a>
@@ -268,10 +273,11 @@ footer .sp3{flex:1}
  <div class="band" style="padding-block:0">
   <div class="wrap hero">
    <div>
+    <a class="betaline" href="#help"><b>Public beta</b>Try it while we finish it</a>
     <h1>Writes like Word.<span>Prints like a sefer.</span></h1>
     <p class="lead">SeferStudio is a writing app made for seforim. You write the words. It sets them in two columns, with footnotes, the bold first word and the page of a real sefer.</p>
     <div class="cta"><a class="btn pri" href="#download">Download for Windows</a><a class="btn ghost" href="#seferstudio">See how it works</a></div>
-    <p class="fine">For Windows 10 and 11. Works without internet.</p>
+    <p class="fine">Beta for Windows 10 and 11. Works without internet.</p>
    </div>
    <div class="sp" id="heroPage" aria-label="A sefer page set by SeferStudio">
     <div class="raw" aria-hidden="true">
@@ -312,7 +318,7 @@ footer .sp3{flex:1}
  <div class="band turn">
   <div class="wrap">
    <h2>Good news.<span>We made it, and you can start using it today.</span></h2>
-   <div class="cta"><a class="btn pri" href="#download">Download for Windows</a><a class="btn ghost" href="#seferstudio">Take the tour</a></div>
+   <div class="cta"><a class="btn pri" href="#download">Download the beta</a><a class="btn ghost" href="#seferstudio">Take the tour</a></div>
   </div>
  </div>
 
@@ -405,6 +411,8 @@ footer .sp3{flex:1}
    <div class="cta"><a class="btn pri" href="#download">Download for Windows</a></div>
   </div>
  </div>
+
+<div class="band endcta" style="border-top:1px solid var(--line)"><div class="wrap"><h2>Try it on your own sefer.</h2><div class="cta"><a class="btn pri" href="#download">Download the beta</a></div><p class="betanote">SeferStudio is in beta. For Windows 10 and 11.</p></div></div>
 </section>
 
 <!-- ================= MAGIAH ================= -->
@@ -431,7 +439,7 @@ footer .sp3{flex:1}
   <div class="band" style="padding-top:0">
    <div class="wrap">
     <h2>Tested on seforim it had never seen.</h2>
-    <p class="lead" style="margin-top:18px;color:#c9ced8">We set aside seforim Magiah never learned from, planted real-world mistakes in them, and counted what it found.</p>
+    <p class="lead" style="margin-top:18px;color:#c9ced8">We set aside seforim Magiah never learned from, planted real-world mistakes in them, and counted what it found. Magiah is in beta, and we retest it with every update.</p>
     <div class="big">
      <div><b>600<em>M</em></b><span>words of frum seforim it learned from: Shas and meforshim, Rishonim, Acharonim, halacha and teshuvos.</span></div>
      <div><b>72<em>%</em></b><span>of the planted mistakes caught by Magiah Basic, which shows only what it's sure of.</span></div>
@@ -458,6 +466,7 @@ footer .sp3{flex:1}
    </div>
   </div>
  </div>
+<div class="band endcta"><div class="wrap"><h2>Try it on your own sefer.</h2><div class="cta"><a class="btn pri" href="#download">Download the beta</a></div><p class="betanote">SeferStudio is in beta. For Windows 10 and 11.</p></div></div>
 </section>
 
 <!-- ================= STORY ================= -->
@@ -475,7 +484,7 @@ footer .sp3{flex:1}
    <p>To know whether it really works, we kept seforim aside that Magiah never saw, planted the kinds of mistakes real writers make, and measured what it found. Then we tuned it, and measured again. That's how we got to 96% with Magiah Pro.</p>
    <p>For its deepest check, Magiah uses BEREL, a language model trained on rabbinic Hebrew by Dicta. It runs right on your computer, so your work never leaves your desk.</p>
    <h3>What comes next</h3>
-   <p>We release updates often, built from what writers tell us. If something bothers you, or you wish SeferStudio did something it doesn't, write to us. We read every email.</p>
+   <p>SeferStudio is in beta. It works today, and it gets better with every update, built from what writers tell us. If something bothers you, or you wish SeferStudio did something it doesn't, write to us. We read every email.</p>
    <div class="cta"><a class="btn pri" href="#download">Download for Windows</a></div>
   </div>
  </div>
@@ -485,10 +494,10 @@ footer .sp3{flex:1}
 <section class="page" id="p-download">
  <div class="band pagehead">
   <div class="wrap">
-   <h1>Download SeferStudio.</h1>
-   <p class="lead mute">One program, with Magiah built in.</p>
+   <h1>Download the SeferStudio beta.</h1>
+   <p class="lead mute">One program, with Magiah built in. SeferStudio is in beta: it works, it's improving every week, and some things will change. Tell us what you find.</p>
    <div class="dlcard" style="margin-top:44px">
-    <div style="display:flex;gap:22px;align-items:center"><img src="icon.png" alt=""><div><h3>SeferStudio for Windows</h3><p class="v" id="dlVer">Latest version</p></div></div>
+    <div style="display:flex;gap:22px;align-items:center"><img src="icon.png" alt=""><div><h3>SeferStudio for Windows <span class="bpill">Beta</span></h3><p class="v" id="dlVer">Latest version</p></div></div>
     <a class="btn pri" id="dlBtn" href="https://github.com/seferstudiosoftware-lab/seferstudio/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12m0 0l-5-5m5 5l5-5M5 20h14"/></svg>Download</a>
    </div>
    <div class="facts">
@@ -534,6 +543,7 @@ footer .sp3{flex:1}
   <span class="sp3"></span>
   <a href="#seferstudio">SeferStudio</a><a href="#magiah">Magiah</a><a href="#story">Our story</a><a href="#download">Download</a><a href="#help">Help</a>
   <span>seferstudiosoftware@gmail.com</span>
+  <span>SeferStudio is in beta.</span>
   <span>© 2026 SeferStudio</span>
  </div>
 </footer>
@@ -612,7 +622,7 @@ $('mgText').addEventListener('click',e=>{const u=e.target.closest('u');if(!u)ret
 $('mgReg').onclick=()=>{mgPro=false;mgAct=0;mgRender()};$('mgPro').onclick=()=>{mgPro=true;mgAct=0;mgRender()};
 
 /* --- FAQ + keys --- */
-const FAQ=[['Does SeferStudio need the internet?','No. Writing, layout, printing and Magiah all run on your computer. It only goes online to check for updates.'],
+const FAQ=[['Is SeferStudio finished?','Not yet. SeferStudio is in beta: you can write and print real seforim with it today, but expect some rough edges and changes as we improve it. Keep a backup of important work, and please tell us about anything that goes wrong.'],['Does SeferStudio need the internet?','No. Writing, layout, printing and Magiah all run on your computer. It only goes online to check for updates.'],
 ['What do I need to run it?','A Windows 10 or 11 computer, 64-bit.'],
 ['Can I bring in a sefer I wrote in Word?','Yes. Choose Import from Word, and your text comes in ready to set.'],
 ['How do I print?','Print & save gives you a PDF for your own printer, a print-shop PDF with bleed and crop marks, a booklet, a cover or a Word file.'],
