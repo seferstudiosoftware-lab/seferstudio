@@ -85,7 +85,7 @@ main{padding-top:calc(60px + env(safe-area-inset-top,0px))}
 .sp .cols p{margin:0 0 .7em}
 .sp .cols b{font-weight:700}
 .sp sup{font-size:.6em;line-height:0}
-.sp .fn{position:absolute;bottom:6.5%;right:8%;left:8%;border-top:1px solid #999;width:30%;margin-right:auto;padding-top:1.5%}
+.sp .fn{position:absolute;bottom:6.5%;right:8%;border-top:1px solid #999;width:30%;padding-top:1.5%}
 .sp .fns{position:absolute;bottom:5%;right:8%;left:8%;font-size:clamp(6.5px,.72vw,8.6px);line-height:1.6}
 .sp .pn{position:absolute;bottom:2.6%;left:0;right:0;text-align:center;font-size:clamp(8px,.9vw,11px);font-weight:700}
 .sp .raw{position:absolute;inset:7% 8%;font-size:clamp(8.6px,1.08vw,13.4px);line-height:1.9;color:#3a3630;transition:opacity .6s ease-out}
@@ -101,7 +101,7 @@ main{padding-top:calc(60px + env(safe-area-inset-top,0px))}
 .imagine h2{max-width:14em}
 .list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(32px,5vw,80px);margin-top:clamp(40px,5vw,72px);border-top:1px solid #d6cdb8}
 .list div{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:4px 14px;padding:24px 0;border-bottom:1px solid #d6cdb8}
-.list i{font:900 22px/1.25 var(--he);font-style:normal;color:var(--gold);grid-row:span 2;text-align:center}
+.list i{font:700 20px/1.3 var(--disp);font-style:normal;color:var(--gold);grid-row:span 2;text-align:center}
 .list b{font:600 17.5px/1.35 var(--ui);color:var(--pink)}
 .list span{color:var(--pmute);font-size:15.5px}
 @media(max-width:720px){.list{grid-template-columns:minmax(0,1fr)}}
@@ -261,7 +261,7 @@ footer .sp3{flex:1}
    <a href="#seferstudio">SeferStudio</a>
    <a href="#magiah" class="mgnav"><img src="magiah-mark-sm.png" alt="">Magiah</a>
    <a href="#story">Our story</a>
-   <a href="#help">Help</a>
+   <a href="#faq">FAQ</a>
   </div>
   <a class="btn pri dl" href="#download">Download</a>
  </div>
@@ -273,7 +273,7 @@ footer .sp3{flex:1}
  <div class="band" style="padding-block:0">
   <div class="wrap hero">
    <div>
-    <a class="betaline" href="#help"><b>Public beta</b>Try it while we finish it</a>
+    <a class="betaline" href="#faq"><b>Public beta</b>Try it while we finish it</a>
     <h1>Writes like Word.<span>Prints like a sefer.</span></h1>
     <p class="lead">SeferStudio is a writing app made for seforim. You write the words. It sets them in two columns, with footnotes, the bold first word and the page of a real sefer.</p>
     <div class="cta"><a class="btn pri" href="#download">Download for Windows</a><a class="btn ghost" href="#seferstudio">See how it works</a></div>
@@ -523,10 +523,10 @@ footer .sp3{flex:1}
 </section>
 
 <!-- ================= HELP ================= -->
-<section class="page" id="p-help">
+<section class="page" id="p-faq">
  <div class="band paper pagehead" style="padding-bottom:clamp(64px,8vw,120px)">
   <div class="wrap" style="max-width:880px">
-   <h1>Help</h1>
+   <h1>FAQ</h1>
    <div style="margin-top:36px" id="faq"></div>
    <h2 style="margin-top:72px;font-size:clamp(26px,3vw,36px)">Keyboard shortcuts</h2>
    <div class="keys" id="keys"></div>
@@ -541,7 +541,7 @@ footer .sp3{flex:1}
  <div class="wrap in">
   <a class="logo" href="#home"><img src="icon.png" alt="">SeferStudio</a>
   <span class="sp3"></span>
-  <a href="#seferstudio">SeferStudio</a><a href="#magiah">Magiah</a><a href="#story">Our story</a><a href="#download">Download</a><a href="#help">Help</a>
+  <a href="#seferstudio">SeferStudio</a><a href="#magiah">Magiah</a><a href="#story">Our story</a><a href="#download">Download</a><a href="#faq">FAQ</a>
   <span>seferstudiosoftware@gmail.com</span>
   <span>SeferStudio is in beta.</span>
   <span>© 2026 SeferStudio</span>
@@ -554,8 +554,8 @@ const $=id=>document.getElementById(id);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* --- routing --- */
-const PAGES=['home','seferstudio','magiah','story','download','help'];
-function route(){let h=location.hash.slice(1)||'home';if(!PAGES.includes(h))h='home';
+const PAGES=['home','seferstudio','magiah','story','download','faq'];
+function route(){let h=location.hash.slice(1)||'home';if(h==='help')h='faq';if(!PAGES.includes(h))h='home';
  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+h));
  document.querySelectorAll('nav .links a').forEach(a=>{if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  $('links').classList.remove('open');$('menu').setAttribute('aria-expanded','false');
@@ -580,8 +580,8 @@ const IM=[['Pages that look like a real sefer','Vilna-style layout, two columns,
 ['Bring in what you already wrote','From Word or older files.'],
 ['Private','Everything stays on your computer, with no internet needed.'],
 ['Fast and beautiful','']];
-const HL='אבגדהוזחטי';
-$('imagineList').innerHTML=IM.map(([b,s],i)=>`<div><i>${HL[i]}</i><b>${b}</b><span>${s}</span></div>`).join('');
+
+$('imagineList').innerHTML=IM.map(([b,s],i)=>`<div><i>${i+1}</i><b>${b}</b><span>${s}</span></div>`).join('');
 
 /* --- compare table --- */
 const CMP=[['Hebrew text','Punctuation jumps and the cursor goes the wrong way','Right to left from the start'],['Spellcheck','Underlines half the words of a sefer','Knows seforim Hebrew and Aramaic'],['Two columns','Uneven last page, column breaks by hand','Even spacing, balanced where each siman ends'],['Footnotes','Numbering breaks across sections','Numbered and placed for you'],['תוכן ענינים','Typed by hand, page numbers go stale','Built for you and always current'],['The printer','Pay a typesetter to redo it','Print-shop PDF with bleed, crop marks and a cover']];
